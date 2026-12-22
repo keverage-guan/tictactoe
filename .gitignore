@@ -1,1 +1,20 @@
-/lean/.lake
+# Lean build output
+.lake/
+
+# LaTeX build output
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# outputs of affine5/classification/run_all.sh
+/affine5/classification/plane_orbits
+/affine5/classification/extend_plane
+/affine5/classification/match_norm
+/affine5/classification/*.exe
+/affine5/classification/solutions.txt
+/affine5/classification/targets.txt
+/affine5/classification/match.txt
+/affine5/classification/tmp.cnf
+__pycache__/

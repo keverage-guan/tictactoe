@@ -1,0 +1,13 @@
+name = "ag5"
+defaultTargets = ["AG5"]
+
+# computational core, compiled to native code
+[[lean_lib]]
+name = "AG5Core"
+roots = ["AG5Core.Basic", "AG5Core.Search", "AG5Core.Tables"]
+precompileModules = true
+moreLeancArgs = ["-O3"]
+
+# proofs; the heavy checks run the compiled core through native_decide
+[[lean_lib]]
+name = "AG5"

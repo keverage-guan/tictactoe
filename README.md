@@ -1,38 +1,10 @@
-# Tic-tac-toe of width four is a first-player win in every dimension at least three
+# Tic-tac-toe: two first-player wins
 
-**Result.** X (the first player) wins 4^d for every d >= 4, in at most 25 moves of his own, whatever d is. With Patashnik's theorem for d = 3, X wins 4^d exactly when d >= 3.
+This repository holds two computer-assisted results, each in its own directory with its own paper, programs, Lean 4 formalization and README.
 
-The proof is computer-assisted. The human part (Sections 2 to 4 of `paper.pdf`) reduces all d >= 4 to finitely many positions in dimension at most 8. The computer part shows X wins each of them.
+| directory | result | method |
+|---|---|---|
+| [`width4/`](width4/) | X wins 4^d tic-tac-toe for every d >= 3 (for d >= 4 within 25 moves of his own, whatever d is) | explicit strategy: a lifting theorem and a compression lemma reduce all d >= 4 to 109,649 positions, solved by computer |
+| [`affine5/`](affine5/) | X wins tic-tac-toe on the affine space AG(m,5) exactly when m >= 3 | classification of the 2-colourings of AG(3,5) without monochromatic line, then strategy stealing for m >= 4 and an endgame argument for m = 3 |
 
-## Check the proof
-
-```
-xz -dk certificate.txt.xz              # about 400 MB of text
-rustc -O check.rs
-./check < certificate.txt              # about 1 minute; ends with "VERIFIED"
-./check full < certificate.txt         # about 2 minutes; tests every reply on the 4-dimensional boards
-```
-
-For this check, `check.rs` is the only program that has to be trusted.
-
-## Check the formal proof
-
-X's win on 4^d for every d >= 4, within 25 moves, is also proved in Lean 4 (4.28.0, no other packages):
-
-```
-cd lean
-lake build                             # about 2 minutes
-lake env lean Audit.lean               # prints the axioms used
-```
-
-Here neither `check.rs` nor `prove.cpp` has to be trusted, only Lean's kernel and compiler. The d = 3 case (Patashnik's theorem) and the draws for d <= 2 are not formalized. See `lean/README.md`.
-
-## Files
-
-- `paper.pdf`, `paper.tex`, `stats.tex`, `table.tex`: the paper. The last two are written by `mk_stats.py` from the saved program outputs.
-- `check.rs`: independent checker.
-- `certificate.txt.xz`: the winning trees.
-- `prove.cpp`, `positions.txt`, `generate.sh`: the search. `bash generate.sh 2` rebuilds the certificate.
-- `lean/`: the Lean formalization, with its own copy of the certificate.
-- `play.py`: plays the strategy on full boards. `python3 play.py certificate.txt 400 4 9 7`
-- `check_output.txt`, `check_full_output.txt`, `play_output.txt`: outputs of the runs quoted in the paper.
+Both main theorems are verified in Lean 4.28.0 without other packages (`width4/lean/`, `affine5/lean/`). Each directory is self-contained: see its README for how to check the proof.

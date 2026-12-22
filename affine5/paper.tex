@@ -1,0 +1,200 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\AG}{\mathrm{AG}}
+
+\title{Tic-Tac-Toe on $\AG(m,5)$ Is a First-Player Win\\ Exactly When $m\ge 3$}
+\author{Kevin Guan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In tic-tac-toe on the affine space $\AG(m,q)$, two players alternately claim points, and the first to own all $q$ points of an affine line wins. We show that for $q=5$ the first player wins if and only if $m\ge3$. So the least winning dimension $\tau(1,5)$ and the eventual threshold $T(1,5)$ of Bastioni, Giannoni and Lobillo-Olmedo are both equal to $3$. The proof rests on a computer-assisted classification: up to affine equivalence, the $2$-colourings of $\AG(3,5)$ without a monochromatic line are exactly the colourings by the norm $\F_{125}\to\F_5$. They all have classes of $62$ and $63$ points, and a counting argument over hyperplanes then shows that $\AG(4,5)$ has no such colouring, so strategy stealing settles $m\ge4$. In dimension three drawn final positions exist, and strategy stealing alone does not suffice. There we show that in a norm colouring every point but one lies on three lines whose other four points all have the opposite colour. Then a game that ends in a draw can only end after a move on which the second player overlooked an immediate win, which is impossible under optimal play. The main theorem, including the exhaustive search, is verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Let $q$ be a prime power and $m\ge1$. In tic-tac-toe on $\AG(m,q)$, two players, X (the first player) and O, alternately claim points of $\F_q^m$ that have not been claimed. The winning sets are the affine lines $\{a+td:t\in\F_q\}$, $d\ne0$, each of $q$ points. The first player to own a whole line wins; if the board fills up first, the game is a draw. By strategy stealing O never has a winning strategy, so each board is a first-player win or a draw.
+
+Let $\tau(1,q)$ be the least $m$ for which X wins on $\AG(m,q)$, and $T(1,q)$ the least $M$ such that X wins on $\AG(m,q)$ for every $m\ge M$. Bastioni, Giannoni and Lobillo-Olmedo~\cite{BGL26} record $\tau(1,q)=T(1,q)=2$ for $q\le4$, and, for $q\ge5$,
+\[
+3\le \tau(1,q)\le T(1,q)\le AR_q(1;2),
+\]
+where $AR_q(1;2)$ is the least $M$ such that every $2$-colouring of $\AG(M,q)$ has a monochromatic line. The lower bound is the draw on $\AG(2,q)$ for $q\ge5$, due to Carroll and Dougherty~\cite{CD04}. The upper bound is strategy stealing: if every final position contains a line, X wins. Whether $\tau(n,q)=T(n,q)$ always holds is their Problem~8.2(i).
+
+\begin{theorem}\label{thm:main}
+The first player wins tic-tac-toe on $\AG(m,5)$ if and only if $m\ge3$. In particular $\tau(1,5)=T(1,5)=3$.
+\end{theorem}
+
+On $\AG(1,5)$, a single line, O draws by taking one of its points, and on $\AG(2,5)$ the game is a draw by~\cite{CD04}. The new part is that X wins for every $m\ge3$. The proof has three steps.
+\begin{enumerate}
+\item The proper $2$-colourings of $\AG(3,5)$ (those without a monochromatic line) are classified by computer: they are the norm colourings (Theorem~\ref{thm:class}). All of them have classes of $62$ and $63$ points.
+\item Hence $\AG(4,5)$ has no proper $2$-colouring (Theorem~\ref{thm:ar5}), by counting over hyperplanes. So $AR_5(1;2)=4$, and strategy stealing gives a win for X for every $m\ge4$.
+\item On $\AG(3,5)$ drawn final positions exist, so strategy stealing alone cannot work there. We show instead that a game with optimal play cannot end in a draw (Theorem~\ref{thm:win}). The point is a property of the norm colourings: every point but one lies on three lines whose other four points all have the opposite colour (Lemma~\ref{lem:three}).
+\end{enumerate}
+The proof shows that X wins, but it does not give a strategy for X, in any dimension. The only computer input is the classification. Everything except the identification with norm colourings, and the two draws for $m\le2$, is verified in Lean~4 (Section~\ref{sec:lean}).
+
+\section{Proper colourings of \texorpdfstring{$\AG(3,5)$}{AG(3,5)}}\label{sec:class}
+
+A $2$-colouring is \emph{proper} if no line is monochromatic. Identify $\AG(3,5)$ with $\F_{125}$ and write $N:\F_{125}\to\F_5$ for the norm, $N(x)=x^{31}$. It is multiplicative, takes each non-zero value $31$ times, and satisfies $N(tx)=t^3N(x)$ for $t\in\F_5$. A \emph{norm colouring} is a colouring
+\[
+x\mapsto g(N(x))\quad(x\ne 0),\qquad 0\ \text{coloured either way},
+\]
+where $g:\F_5^\times\to\{\text{red},\text{blue}\}$ takes each colour twice. The point $0$ is its \emph{centre}.
+
+\begin{theorem}[Computer-assisted]\label{thm:class}
+A $2$-colouring of $\AG(3,5)$ is proper if and only if, after an affine change of coordinates, it is a norm colouring. There are $6\,000\,000$ proper colourings. They form four orbits under $\mathrm{AGL}(3,5)$, or two if exchanging the colours is allowed, and every one of them has colour classes of sizes $62$ and $63$.
+\end{theorem}
+
+The two types are $g^{-1}(\text{red})=\{1,4\}$, the colouring by quadratic residuosity in $\F_{125}$, and $g^{-1}(\text{red})=\{1,2\}$.
+
+\begin{proof}
+\emph{Step 1: an unbalanced plane.} Let a proper colouring have $r$ red points, and let $h_P$ be the number of red points in the plane $P$. A point lies on $31$ of the $155$ planes and a pair of points on $6$, so $\sum_P h_P=31r$ and $\sum_P h_P^2=6r^2+25r$. If $11\le h_P\le 14$ for all $P$, then
+\[
+0\le\sum_P(h_P-11)(14-h_P)=-6r^2+750r-23870=-6\bigl(r-\tfrac{125}{2}\bigr)^2-\tfrac{865}{2}<0,
+\]
+a contradiction. So some plane has at least $15$ points of one colour, say red.
+
+\emph{Step 2: fifteen cases.} Among the $2\,522\,200$ proper colourings of $\AG(2,5)$, exactly $118\,600$ have at least $15$ red points. They form $15$ orbits under $\mathrm{AGL}(2,5)$: two with $16$ red points and thirteen with $15$. An affine map of $\AG(3,5)$ takes the plane of Step~1 to $x_3=0$ and its colouring to one of $15$ representatives.
+
+\emph{Step 3: exhaustive extension.} For each representative, a backtracking search with unit propagation finds all proper extensions to the remaining $100$ points. Each search has $2.4$ to $3$ million nodes. Thirteen representatives have no extension. The other two, both with orbits of size $4000$, have exactly $200$ each.
+
+\emph{Step 4: identification.} The $100$ affine maps that fix $x_3=0$ pointwise act freely on these extensions and leave two orbits in each of the two cases. Comparing one member of each of the four orbits with $g\circ N$ over all of $GL(3,5)$ shows that all are norm colourings, and that the stabilisers have order $93$ for the type $\{1,2\}$ and $186$ for the type $\{1,4\}$. Conversely, all twelve norm colourings (six choices of $g$, two colours for $0$) are proper by direct check.
+
+\emph{Count.} Orbit--stabiliser with $|\mathrm{AGL}(3,5)|=186\,000\,000$ gives $2\cdot 2\,000\,000+2\cdot 1\,000\,000$. Counting pairs (colouring, plane with $16$, respectively $15$, red points) from Step~3 gives the same totals independently: $155\cdot4000\cdot200/31=4\,000\,000$ and $155\cdot4000\cdot200/62=2\,000\,000$.
+\end{proof}
+
+The classification was run twice: with the backtracking program just described, which uses no symmetry and no SAT solver, and with the SAT solver kissat after breaking the symmetry of the fixed plane. The results agree in all $15$ cases.
+
+\begin{remark}
+In particular $\AG(3,5)$ has drawn final positions, so $AR_5(1;2)\ge4$ and strategy stealing cannot decide the game on $\AG(3,5)$.
+\end{remark}
+
+\section{Dimension at least four}\label{sec:dim4}
+
+\begin{proposition}[Counting over hyperplanes]\label{prop:var}
+Suppose that every proper $2$-colouring of $\AG(m,q)$ has both classes of size at least $a$, where
+\begin{equation}\label{eq:var}
+a(q^m-a)>\frac{q^{2m+1}(q^m-1)}{4(q^{m+1}-1)}.
+\end{equation}
+Then $\AG(m+1,q)$ has no proper $2$-colouring, that is, $AR_q(1;2)\le m+1$.
+\end{proposition}
+
+\begin{proof}
+Put $v=q^m$. In $\AG(m+1,q)$ a point lies on $\lambda_1=\frac{q^{m+1}-1}{q-1}$ hyperplanes, a pair of points on $\lambda_2=\frac{q^m-1}{q-1}$, and there are $q\lambda_1$ hyperplanes. Note that $\lambda_1-\lambda_2=v$ and $\lambda_1-1=q\lambda_2$. Suppose a proper colouring has $r$ red points, $h_H$ of them in the hyperplane $H$. The restriction to $H$ is a proper colouring of $\AG(m,q)$, so $a\le h_H\le v-a$, and hence
+\[
+0\ge\sum_H(h_H-a)\bigl(h_H-(v-a)\bigr)=\lambda_2r^2+vr-v\lambda_1r+q\lambda_1a(v-a)=\lambda_2\bigl(r^2-q^{m+1}r\bigr)+q\lambda_1a(v-a).
+\]
+The right-hand side is at least $-\lambda_2q^{2m+2}/4+q\lambda_1a(v-a)$, which is positive by \eqref{eq:var}: a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:ar5}
+Every $2$-colouring of $\AG(4,5)$ contains a monochromatic line. Hence $AR_5(1;2)=4$.
+\end{theorem}
+
+\begin{proof}
+For $q=5$, $m=3$ the right-hand side of \eqref{eq:var} is $3881.2\ldots$. By Theorem~\ref{thm:class} we may take $a=62$, and $62\cdot63=3906$. So $AR_5(1;2)\le4$, and the norm colourings give the lower bound. Explicitly, a proper colouring of $\AG(4,5)$ would satisfy
+\[
+0=\sum_H(h_H-62)(h_H-63)=31r^2-19375r+3046680,
+\]
+and this quadratic has discriminant $-2\,397\,695<0$.
+\end{proof}
+
+The value $a=58$ would be enough, since $58\cdot 67=3886$, while $a=57$ would not ($57\cdot68=3876$).
+
+\begin{corollary}\label{cor:dim4}
+The first player wins tic-tac-toe on $\AG(m,5)$ for every $m\ge4$.
+\end{corollary}
+
+\begin{proof}
+$\AG(m,5)$ contains $\AG(4,5)$, so by Theorem~\ref{thm:ar5} it has no drawn final position, and strategy stealing applies.
+\end{proof}
+
+\section{Dimension three}\label{sec:dim3}
+
+Given a $2$-colouring, call a line $L$ through a point $p$ \emph{critical for $p$} if the other four points of $L$ all have the colour opposite to that of $p$.
+
+\begin{lemma}\label{lem:three}
+In a norm colouring, every point other than the centre has exactly three critical lines.
+\end{lemma}
+
+\begin{proof}
+Let $p\ne0$. On the line $\{tp:t\in\F_5\}$ through $0$ we have $N(tp)=t^3N(p)$, and $t\mapsto t^3$ permutes $\F_5^\times$. So this line has two red and two blue points besides $0$. One of them other than $p$ has the colour of $p$, and the line is not critical for $p$.
+
+Every other line through $p$ is $\{p(1+td):t\in\F_5\}$ with $d\in\F_{125}\setminus\F_5$, where $d$ is unique up to a factor in $\F_5^\times$. Here $N(p(1+td))=N(p)f(t)$ with
+\[
+ f(t)=N(1+td)=\prod_{i=0}^{2}\bigl(1+td^{5^i}\bigr).
+\]
+This is a cubic over $\F_5$ with $f(0)=1$ and no root in $\F_5$. Conversely, a cubic $f$ over $\F_5$ with $f(0)=1$ and no root in $\F_5$ is irreducible, and it comes from exactly three values of $d$, namely $-1/\rho$ for its three roots $\rho$. Let $S$ be the set of values $s\in\F_5^\times$ for which $sN(p)$ has the colour opposite to $p$. Then $S$ is a two-element subset of $\{2,3,4\}$, and the line is critical for $p$ if and only if $f(t)\in S$ for $t=1,2,3,4$. If $F$ is the number of such cubics, then $p$ has $3F/4$ critical lines. We show that $F=4$.
+
+By interpolation, a function $f:\F_5\to\F_5$ is a polynomial of degree at most $3$ if and only if $\sum_t f(t)=0$, and its coefficient of $t^3$ is then $-\sum_t t f(t)$. Write $S=\{a,b\}$ and let $T\subseteq\F_5^\times$ be the set where $f$ takes the value $b$. The first condition reads
+\[
+1+4a+|T|(b-a)=0,\qquad\text{that is,}\qquad |T|=\frac{a-1}{b-a}\ \text{ in }\F_5 .
+\]
+The coefficient of $t^3$ is $-(b-a)\sum_{t\in T}t$, so the degree is $3$ if and only if $\sum_{t\in T}t\ne0$.
+\begin{itemize}
+\item $S=\{2,3\}$: $|T|=1$. All $4$ choices of $T$ have non-zero sum.
+\item $S=\{2,4\}$: $|T|=3$. All $4$ choices have non-zero sum.
+\item $S=\{3,4\}$: $|T|=2$. Of the $6$ choices, $\{1,4\}$ and $\{2,3\}$ have sum $0$, and $4$ remain.
+\end{itemize}
+So $F=4$ in every case.
+\end{proof}
+
+The centre has no critical line, since every line through $0$ has two red and two blue points besides $0$.
+
+\begin{theorem}\label{thm:win}
+The first player wins tic-tac-toe on $\AG(3,5)$.
+\end{theorem}
+
+\begin{proof}
+By strategy stealing O has no winning strategy. Suppose that X has none either. Then the starting position has value \emph{draw}. In a position of value draw that is not final, the player to move has a move to another position of value draw. So there is a play in which every position has value draw. It ends with a full board and no completed line, so the final colouring is proper. X has $63$ points and O has $62$.
+
+Consider the position in this play after $121$ moves. X has $61$ stones, O has $60$, and O is to move. Of the four empty cells, X will receive two, $r_1$ and $r_2$, and O will receive two, $b_1$ and $b_2$. By Theorem~\ref{thm:class}, the final colouring is a norm colouring after a change of coordinates, and at least one of $r_1,r_2$ is not its centre. Call it $r$. By Lemma~\ref{lem:three} there are three lines through $r$ whose other four points all belong to O in the final colouring. These lines meet only in $r$, so $b_1$ and $b_2$ lie on at most two of them. On the third line O already has four stones, and $r$ is empty. O plays $r$ and wins at once. So the position has value ``O wins'', not draw: a contradiction.
+\end{proof}
+
+\begin{remark}
+Drawn final positions exist, so the proof has to use the order of play. It uses it only at the end: a full board without a line can be reached only if O overlooks an immediate win. The proof uses less than the full classification. It is enough that in every proper colouring of $\AG(3,5)$ at most one point of the class of $63$ points has fewer than three critical lines, and this is what the formal proof checks (in the stronger form of Section~\ref{sec:lean}). The script \texttt{check\_ag35\_win.py} confirms the count of Lemma~\ref{lem:three} on all twelve norm colourings and, without using norms, on the $400$ colourings that the exhaustive search of Step~3 finds.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $m\ge4$ this is Corollary~\ref{cor:dim4}, and for $m=3$ Theorem~\ref{thm:win}. For $m=1$ and $m=2$ the game is a draw, as explained after the statement.
+\end{proof}
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} for $m\ge3$ is verified in Lean~4 (version~4.28.0, no additional libraries). The formal statements are about $\F_5^m$ and its affine lines:
+\begin{itemize}
+\item the first player has a winning strategy on $\F_5^m$ for every $m\ge3$;
+\item every $2$-colouring of $\F_5^m$, $m\ge4$, has a colour class containing a line, and $\F_5^3$ has a $2$-colouring in which neither class does;
+\item in every proper $2$-colouring of $\F_5^3$ the classes have $62$ and $63$ points, and every point but at most one lies on three critical lines that meet only in that point.
+\end{itemize}
+The last statement is about all points, not only those of the larger class, as Lemma~\ref{lem:three} allows. With it the argument of Theorem~\ref{thm:win} does not need to know which class X holds: of the two cells that the last mover receives among the last four, one has three critical lines. The game statements come with a proof of strategy stealing for finite boards, in two versions: one for boards without drawn final positions, and one, used for $m=3$, that only shows that O does not win.
+
+Steps~1--3 of the proof of Theorem~\ref{thm:class} are carried out inside Lean, by a search procedure that is proved sound there. Each complete colouring that the search finds is checked for the class sizes and for the critical lines. Step~4, the identification with norm colourings, is not formalised and is not needed. No external certificate is involved, and the C++ program and the SAT solver need not be trusted. The searches run as compiled code (\texttt{native\_decide}), so the results rely on the Lean compiler in addition to the standard axioms. The draws for $m\le2$ are not formalised.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Find a proof of Theorem~\ref{thm:main} without a computer. For $m\ge4$ it would suffice to show that both classes of a proper colouring of $\AG(3,5)$ have at least $58$ points. For $m=3$ it would suffice to show that, in a proper colouring, all points but one of the larger class lie on three critical lines.
+\item Give an explicit winning strategy for X on $\AG(3,5)$, or on $\AG(m,5)$ for some $m$.
+\item Determine $\tau(1,q)$ and $T(1,q)$ for $q\ge7$, and in particular $AR_7(1;2)$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BGL26} L.~Bastioni, A.~Giannoni, J.~Lobillo-Olmedo, \emph{Thresholds for tic-tac-toe on finite affine spaces}, arXiv:2605.05455 (2026).
+\bibitem{CD04} M.~T.~Carroll, S.~T.~Dougherty, \emph{Tic-tac-toe on a finite plane}, Math. Mag. \textbf{77} (2004), 260--274.
+\end{thebibliography}
+\end{document}
