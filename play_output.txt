@@ -1,0 +1,19 @@
+d=4 random          games 400  X won all; X moves: average 9.04, longest 10
+d=4 threat-seeking  games 400  X won all; X moves: average 9.86, longest 14
+d=4 book            games 400  X won all; X moves: average 9.91, longest 14
+d=5 random          games 400  X won all; X moves: average 9.01, longest 10
+d=5 threat-seeking  games 400  X won all; X moves: average 9.86, longest 14
+d=5 book            games 400  X won all; X moves: average 9.88, longest 13
+d=6 random          games 400  X won all; X moves: average 9.01, longest 10
+d=6 threat-seeking  games 400  X won all; X moves: average 9.72, longest 12
+d=6 book            games 400  X won all; X moves: average 9.89, longest 15
+d=7 random          games 400  X won all; X moves: average 9.00, longest 9
+d=7 threat-seeking  games 400  X won all; X moves: average 9.82, longest 14
+d=7 book            games 400  X won all; X moves: average 9.92, longest 12
+d=8 random          games 400  X won all; X moves: average 9.00, longest 9
+d=8 threat-seeking  games 400  X won all; X moves: average 9.81, longest 15
+d=8 book            games 400  X won all; X moves: average 9.94, longest 12
+d=9 random          games 400  X won all; X moves: average 9.00, longest 9
+d=9 threat-seeking  games 400  X won all; X moves: average 9.70, longest 12
+d=9 book            games 400  X won all; X moves: average 9.92, longest 12
+TOTAL 7200 games, X won all, longest win 15 X moves

@@ -1,0 +1,16 @@
+name = "tictactoe"
+defaultTargets = ["TicTacToe", "Main"]
+
+# The theory and the checker, compiled to native code for use by `native_decide`.
+[[lean_lib]]
+name = "TicTacToe"
+precompileModules = true
+
+# The certificate and the main theorem. Not precompiled: loading compiled certificate modules
+# would run every check again.
+[[lean_lib]]
+name = "Main"
+roots = ["Main", "Certificate"]
+
+[[lean_lib]]
+name = "Tests"

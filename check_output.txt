@@ -1,0 +1,24 @@
+trees checked: 109649   nodes: 5336825   forced sequences replayed: 5078940   most X moves in any line of play: 25
+p1=0001  x2=3000  exceptional p2 -> x3: 1000->0030  2000->0030
+p1=0003  x2=0030  exceptional p2 -> x3: 0010->0300  0020->0300  3330->3303
+p1=0011  x2=0010  exceptional p2 -> x3: 0020->0110  0030->0110
+p1=0012  x2=3000  exceptional p2 -> x3: 1000->0003  2000->0003
+p1=0013  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=0033  x2=0300  exceptional p2 -> x3: 0100->0003  0200->0003
+p1=0111  x2=3000  exceptional p2 -> x3: 1000->0003  2000->0003
+p1=0112  x2=3000  exceptional p2 -> x3: 1000->0003  2000->0003
+p1=0113  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=0123  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=0133  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=0333  x2=3000  exceptional p2 -> x3: 1000->0003  2000->0003
+p1=1111  x2=0001  exceptional p2 -> x3: 0002->0011  0003->0011  1112->0011  1113->0011  3333->0011
+p1=1112  x2=0330  exceptional p2 -> x3: 0110->0130  0220->0030
+p1=1113  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030  1111->0012
+p1=1122  x2=0303  exceptional p2 -> x3: 0101->0003  0202->0003
+p1=1123  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=1133  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=1233  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=1333  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+p1=3333  x2=0003  exceptional p2 -> x3: 0001->0030  0002->0030
+classes of p1: 21   items: 68   reply patterns covered: 2565722   patterns with a tree: 109581   isolated patterns: 3233468
+VERIFIED: the first player wins 4^d for every d >= 4.
