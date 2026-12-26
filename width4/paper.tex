@@ -94,11 +94,43 @@ t & \text{if } i \in A^+, \\
 \]
 We call $A^+ \cup A^-$ the \emph{active set} of $L$. Exchanging $A^+$ and $A^-$ yields the same line, parameterized by $\bar{t}$. For example, on $Q^3$, taking $A^+ = \{1\}$, $A^- = \{3\}$, and $\gamma_2 = 1$ gives $\{013, 112, 211, 310\}$.
 
-Given non-empty index sets $I, K$ and a surjection $\mu \colon I \to K$, define the \emph{pullback map} $\mu^* \colon Q^K \to Q^I$ by $\mu^*(y) \colonequals y \circ \mu$ for $y \in Q^K$. Since $\mu$ is surjective, each entry $y_k$ is recovered as $\mu^*(y)_i$ for any $i \in I$ with $\mu(i) = k$; hence $\mu^*$ is injective and maps every line of $Q^K$ to a line of $Q^I$. Its image
+Given non-empty index sets $I, K$ and a surjection $\mu \colon I \to K$, define the \emph{pullback map} $\mu^* \colon Q^K \to Q^I$ by $\mu^*(y) \colonequals y \circ \mu$ for $y \in Q^K$ (see Figure~\ref{fig:maps}). Since $\mu$ is surjective, each entry $y_k$ is recovered as $\mu^*(y)_i$ for any $i \in I$ with $\mu(i) = k$; hence $\mu^*$ is injective and maps every line of $Q^K$ to a line of $Q^I$. Its image
 \[
 T_\mu \colonequals \mu^*(Q^K) = \{x \in Q^I : x_i = x_j \text{ whenever } \mu(i) = \mu(j)\}
 \]
-consists of all cells constant on each fibre $\mu^{-1}(k)$ ($k \in K$), and is called a \emph{sub-board} of $Q^I$. For instance, if $I = \{1, \dots, 5\}$, $K = \{1, \dots, 4\}$, and $\mu$ fixes $1, 2, 3$ while sending $4, 5 \mapsto 4$, then $\mu^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_3 y_4 y_4$ embeds $Q^4$ as the diagonal slice $\{x \in Q^5 : x_4 = x_5\}$. Figure~\ref{fig:pullback} shows a smaller example, embedding $Q^2$ in $Q^3$.
+consists of all cells constant on each fibre $\mu^{-1}(k)$, $k \in K$, and is called a \emph{sub-board} of $Q^I$. For instance, if $I = \{1, \dots, 5\}$, $K = \{1, \dots, 4\}$, and $\mu$ fixes $1, 2, 3$ while sending $4, 5 \mapsto 4$, then $\mu^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_3 y_4 y_4$ embeds $Q^4$ as the diagonal slice $\{x \in Q^5 : x_4 = x_5\}$. Figure~\ref{fig:pullback} shows a smaller example, embedding $Q^2$ in $Q^3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, set/.style={draw, fill=black!6}, other/.style={->, black!45}]
+% The three sets, each drawn once.
+\draw[set] (0,4.2) ellipse (1.7 and 0.5);
+\foreach \s in {0,...,3} \node at (-1.05+0.7*\s,4.2) {$\s$};
+\node at (0,5) {$Q$};
+\draw[set] (-4,0) ellipse (1.1 and 0.5);
+\foreach \x in {-4.5,-4,-3.5} \fill (\x,0) circle (1.5pt);
+\node at (-5.5,0) {$K$};
+\draw[set] (4,0) ellipse (1.5 and 0.5);
+\foreach \x in {3,3.5,4,4.5,5} \fill (\x,0) circle (1.5pt);
+\node at (5.9,0) {$I$};
+% Cells: each arrow into Q is one function.
+\draw[->, thick] (-4.1,0.6) to[bend left=22] node[left, pos=0.25] {$y$} (-1.45,3.8);
+\draw[other] (-3.9,0.6) to (-1.15,3.7);
+\draw[other] (-3.7,0.6) to[bend right=22] (-0.85,3.6);
+\draw[->, thick] (4.1,0.6) to[bend right=22] node[right, pos=0.25] {$\mu^*(y)$} (1.45,3.8);
+\draw[other] (3.9,0.6) to (1.15,3.7);
+\draw[other] (3.7,0.6) to[bend left=22] (0.85,3.6);
+% The loops gather all cells of a board; mu^* maps one board to the other.
+\draw[rotate around={-42:(-2.5,2.15)}] (-2.5,2.15) ellipse (0.8 and 0.2);
+\draw[rotate around={42:(2.5,2.15)}] (2.5,2.15) ellipse (0.8 and 0.2);
+\node at (-3.4,2.9) {$Q^K$};
+\node at (3.4,2.9) {$Q^I$};
+\draw[->, very thick] (-1.7,1.75) -- node[above] {$\mu^*$} (1.7,1.75);
+\draw[->, thick] (2.4,0) -- node[above] {$\mu$} (-2.8,0);
+\end{tikzpicture}
+\caption{The sets $I$, $K$, $Q$ and the maps between them. Each arrow from $K$ to $Q$ is a cell of $Q^K$, and each arrow from $I$ to $Q$ is a cell of $Q^I$. The map $\mu$ sends elements of $I$ to elements of $K$, whereas $\mu^*$ sends arrows to arrows: it takes each cell $y \colon K \to Q$ to a cell $\mu^*(y) \colon I \to Q$.}
+\label{fig:maps}
+\end{figure}
 
 \begin{figure}[ht]
 \centering
@@ -135,7 +167,7 @@ consists of all cells constant on each fibre $\mu^{-1}(k)$ ($k \in K$), and is c
   \node[font=\normalsize] at (2.75,8.05) {$Q^3$};
 \end{scope}
 \end{tikzpicture}
-\caption{The pullback map $\mu^*(y_1 y_2) = y_1 y_2 y_2$ for $I = \{1, 2, 3\}$, $K = \{1, 2\}$, and $\mu$ sending $1 \mapsto 1$ and $2, 3 \mapsto 2$. Left: the board $Q^2$. Right: the board $Q^3$, drawn as its four slices $x_3 = 0, 1, 2, 3$. Each cell of $Q^2$ and its image in $Q^3$ have the same colour; the coloured cells on the right form the sub-board $T_\mu = \{x \in Q^3 : x_2 = x_3\}$, and the uncoloured cells lie outside it.}
+\caption{The pullback map $\mu^*(y_1 y_2) = y_1 y_2 y_2$ for $I = \{1, 2, 3\}$, $K = \{1, 2\}$, and $\mu$ sending $1 \mapsto 1$ and $2, 3 \mapsto 2$. Left: the board $Q^2$. Right: the board $Q^3$, drawn as its four slices $x_3 = 0, 1, 2, 3$. Each cell of $Q^2$ and its image in $Q^3$ have the same colour; the coloured cells on the right form the sub-board $T_\mu = \{x \in Q^3 : x_2 = x_3\}$.}
 \label{fig:pullback}
 \end{figure}
 
@@ -148,19 +180,19 @@ Let $I$ and $K$ be non-empty index sets, and let $\mu \colon I \to K$ be a surje
 \end{lemma}
 
 \begin{proof}
-(a) Suppose distinct cells $x = L(s)$ and $y = L(t)$ ($s \neq t$) lie on a line $L$. Its active set is $A^+ \cup A^- = \{i \in I : x_i \neq y_i\}$, which is non-empty. Fixing $i_0 \in A^+ \cup A^-$ and swapping $A^+$ with $A^-$ if necessary, we may assume $i_0 \in A^+$, which fixes $s = x_{i_0}$ and $t = y_{i_0}$. For every other $i \in A^+ \cup A^-$, we have $i \in A^+$ if $x_i = s$ and $i \in A^-$ if $x_i = \bar{s}$ (mutually exclusive since $s \neq \bar{s}$). On each inactive coordinate $i$, $\gamma_i = x_i$. Hence $x$ and $y$ uniquely determine $L$.
+(a) Suppose distinct cells $x = L(s)$ and $y = L(t)$ ($s \neq t$) lie on a line $L$. Its active set is $A^+ \cup A^- = \{i \in I : x_i \neq y_i\}$, which is non-empty. Fixing $i_0 \in A^+ \cup A^-$ and swapping $A^+$ with $A^-$ if necessary, we may assume $i_0 \in A^+$, which fixes $s = x_{i_0}$ and $t = y_{i_0}$. For every other $i \in A^+ \cup A^-$, we have $i \in A^+$ if $x_i = s$ and $i \in A^-$ if $x_i = \bar{s}$, which are mutually exclusive since $s \neq \bar{s}$. On each inactive coordinate $i$, $\gamma_i = x_i$. Hence $x$ and $y$ uniquely determine $L$.
 
-(b) Let $L$ be a line of $Q^I$ containing distinct cells $L(s), L(t) \in T_\mu$ ($s \neq t$). If $\mu(i) = \mu(j)$, then $L(s)_i = L(s)_j$ and $L(t)_i = L(t)_j$:
+(b) Let $L$ be a line of $Q^I$ containing distinct cells $L(s), L(t) \in T_\mu$ ($s \neq t$). Fix any $i, j \in I$ with $\mu(i) = \mu(j)$. Since $L(s), L(t) \in T_\mu$, we have $L(s)_i = L(s)_j$ and $L(t)_i = L(t)_j$:
 \begin{itemize}
     \item if exactly one of $i, j$ were active, one coordinate would vary between $s$ and $t$ while the other remained constant, a contradiction;
     \item if $i \in A^+$ and $j \in A^-$, then $s = L(s)_i = L(s)_j = \bar{s}$, contradicting $s \neq \bar{s}$.
 \end{itemize}
-Hence $i$ and $j$ belong to the same set among $A^+$, $A^-$, and $I \setminus (A^+ \cup A^-)$, with equal constants $\gamma_i = \gamma_j$ when inactive. Thus $L(u) \in T_\mu$ for all $u \in Q$. Because $\mu$ is surjective, $A^+$, $A^-$, and the constants $\gamma_i$ descend uniquely to $K$ (with at least one active coordinate), giving $L = \mu^*(L')$ for a unique line $L'$ of $Q^K$.
+Hence $i$ and $j$ belong to the same set among $A^+$, $A^-$, and $I \setminus (A^+ \cup A^-)$, with equal constants $\gamma_i = \gamma_j$ when inactive. Consequently, $L(u)_i = L(u)_j$ for every $u \in Q$. Since $i, j$ were arbitrary, we have $L(u) \in T_\mu$ for all $u \in Q$. Since $\mu$ is surjective, each $k \in K$ has a non-empty fibre $\mu^{-1}(k)$ contained in $A^+$, in $A^-$, or in $I \setminus (A^+ \cup A^-)$ with a single constant value $\gamma'_k$. Setting $B^+ \colonequals \mu(A^+)$ and $B^- \colonequals \mu(A^-)$ gives disjoint subsets of $K$, not both empty, which together with the constants $\gamma'_k$ define a line $L'$ of $Q^K$ satisfying $\mu^*(L') = L$. Uniqueness of $L'$ follows from the injectivity of $\mu^*$.
 \end{proof}
 
 \section{Threat-Based Wins and the Lifting Theorem}\label{sec:lifting}
 
-Let $I$ be a non-empty index set. A \emph{position} on $Q^I$ is a pair $P = (X, O)$ of disjoint finite subsets of $Q^I$, neither containing a line, together with the player to move. A cell $c \in Q^I \setminus (X \cup O)$ is \emph{empty}; it is a \emph{winning cell} of X (respectively, O) if $X \cup \{c\}$ (respectively, $O \cup \{c\}$) contains a line.
+Let $I$ be a non-empty index set. A \emph{position} on $Q^I$ is a pair $P = (X, O)$ of disjoint finite subsets of $Q^I$ such that neither $X$ nor $O$ contains a line. A cell $c \in Q^I \setminus (X \cup O)$ is \emph{empty}; it is a \emph{winning cell} of X (respectively, O) if $X \cup \{c\}$ (respectively, $O \cup \{c\}$) contains a line.
 
 \begin{definition}[Forced win]\label{def:forced}
 Let $P = (X, O)$ be a position on $Q^I$ with X to move. A \emph{forced win} from $P$ is a sequence of distinct empty cells
@@ -170,37 +202,18 @@ Let $P = (X, O)$ be a position on $Q^I$ with X to move. A \emph{forced win} from
 for some integer $r \ge 1$ such that, when X and O alternately play these cells starting from $P$:
 \begin{enumerate}
     \item[(i)] after each move $x_m$ ($1 \le m \le r$), player O has no winning cell;
-    \item[(ii)] for each $1 \le m < r$, after move $x_m$ the cell $o_m$ is a winning cell of X;
+    \item[(ii)] for each $1 \le m < r$, after move $x_m$, the cell $o_m$ is a winning cell of X;
     \item[(iii)] after move $x_r$, player X has at least two distinct winning cells.
 \end{enumerate}
 \end{definition}
 
-A forced win of length $r$ wins in at most $r + 1$ moves: after each $x_m$ ($m < r$), O has no immediate win and must block at $o_m$; after $x_r$, O can block at most one of X's two winning cells. Figure~\ref{fig:forced} illustrates a $5$-move forced win in a $4 \times 4$ plane.
-
-\begin{figure}[ht]
-\centering
-\begin{tabular}{|c|c|c|c|}
-\hline
-\makebox[2.2em]{\rule{0pt}{1.6em}$X_2$} & \makebox[2.2em]{} & \makebox[2.2em]{$*$} & \makebox[2.2em]{$*$} \\
-\hline
-\makebox[2.2em]{\rule{0pt}{1.6em}$O_2$} & \makebox[2.2em]{$O_3$} & \makebox[2.2em]{$X_5$} & \makebox[2.2em]{} \\
-\hline
-\makebox[2.2em]{\rule{0pt}{1.6em}$X$} & \makebox[2.2em]{$X_4$} & \makebox[2.2em]{$X_3$} & \makebox[2.2em]{$O_4$} \\
-\hline
-\makebox[2.2em]{\rule{0pt}{1.6em}$X$} & \makebox[2.2em]{$O_1$} & \makebox[2.2em]{$X$} & \makebox[2.2em]{$X_1$} \\
-\hline
-\end{tabular}
-\caption{Three X stones in an otherwise empty $4 \times 4$ plane, with X to move: a forced win of length $r = 5$. Each move $X_1, \dots, X_4$ threatens to complete a line at $O_1, \dots, O_4$ while leaving O with no winning cell, and $X_5$ creates two simultaneous winning cells, marked $*$.}
-\label{fig:forced}
-\end{figure}
-
-In general, X may need preparatory moves before a forced win is ready. The next definition captures the strategies that remain safe when lifted to higher dimensions.
+A forced win of length $r$ wins in at most $r + 1$ moves: after each $x_m$ ($m < r$), O has no immediate win and must block at $o_m$; after $x_r$, O can block only one of X's two winning cells. Next, we define a class of positions from which X's winning strategy lifts to higher dimensions.
 
 \begin{definition}[Threat-based win]\label{def:W}
-Let $\mathcal{W}$ be the smallest class of positions (on any board $Q^K$, $K \neq \emptyset$) with X to move such that $P = (X, O)$ on $Q^K$ belongs to $\mathcal{W}$ whenever either $P$ has a forced win, or there exists an empty cell $y \in Q^K$ such that, after X plays $y$, player O has no winning cell and one of the following holds:
+We define $\mathcal{W}$ inductively as the smallest class of positions with X to move (on any board $Q^K$, $K \neq \emptyset$) that is closed under two rules. First, every position with a forced win belongs to $\mathcal{W}$. Second, $P = (X, O)$ on $Q^K$ belongs to $\mathcal{W}$ if there is an empty cell $y \in Q^K$ such that, after X plays $y$, player O has no winning cell and one of the following holds:
 \begin{enumerate}
     \item[(a)] player X has a winning cell $c \in Q^K$, and the position after O plays $c$ lies in $\mathcal{W}$;
-    \item[(b)] if O were to pass (leaving X to move immediately), then X would have a forced win; and for every empty cell $z \in Q^K$, the position after O plays $z$ lies in $\mathcal{W}$.
+    \item[(b)] if O were to pass, allowing X to move immediately, then X would have a forced win, and for every empty cell $z \in Q^K$, the position after O plays $z$ lies in $\mathcal{W}$.
 \end{enumerate}
 We call a position in $\mathcal{W}$ a \emph{threat-based win}.
 \end{definition}
