@@ -1,6 +1,6 @@
 # Tic-tac-toe: two first-player wins
 
-This repository holds two computer-assisted results, each in its own directory with its own paper, programs, Lean 4 formalization and README.
+This repository holds two computer-assisted results.
 
 | directory | result | method |
 |---|---|---|
