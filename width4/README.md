@@ -2,7 +2,7 @@
 
 **Result.** X (the first player) wins 4^d for every d >= 4, in at most 25 moves of his own, whatever d is. With Patashnik's theorem for d = 3, X wins 4^d exactly when d >= 3.
 
-The proof is computer-assisted. The human part (Sections 2 to 4 of `paper.pdf`) reduces all d >= 4 to finitely many positions in dimension at most 8. The computer part shows X wins each of them.
+The proof is computer-assisted. The human part (Sections 2 to 4 of `paper.tex`) reduces all d >= 4 to finitely many positions in dimension at most 8. The computer part shows X wins each of them.
 
 ## Check the proof
 
@@ -29,9 +29,9 @@ Here neither `check.rs` nor `prove.cpp` has to be trusted, only Lean's kernel an
 
 ## Files
 
-- `paper.pdf`, `paper.tex`, `stats.tex`, `table.tex`: the paper. The last two are written by `mk_stats.py` from the saved program outputs.
+- `paper.tex`: the paper.
 - `check.rs`: independent checker.
 - `certificate.txt.xz`: the winning trees.
 - `prove.cpp`, `positions.txt`, `generate.sh`: the search. `bash generate.sh 2` rebuilds the certificate.
 - `lean/`: the Lean formalization, with its own copy of the certificate.
-- `check_output.txt`, `check_full_output.txt`: outputs of the runs quoted in the paper.
+- `check_output.txt`, `check_full_output.txt`: saved outputs of the two `check.rs` runs above.

@@ -35,13 +35,13 @@ nor the decompressor is trusted.
 | File | Paper |
 | --- | --- |
 | `TicTacToe/Game.lean` | Section 1: the game |
-| `TicTacToe/Lifting.lean` | Lemma 2.1(b), Definitions 3.1 to 3.3, Theorem 3.4 |
+| `TicTacToe/Lifting.lean` | Lemma 2.3(b), Definitions 3.1 to 3.3, Theorem 3.5 |
 | `TicTacToe/Bits.lean` | cells as 16-bit words |
 | `TicTacToe/Checker.lean` | the checker (and the untrusted decompressor) |
-| `TicTacToe/Sound.lean` | soundness of the checker, with Lemma 5.2 |
-| `TicTacToe/Compress.lean` | Lemma 4.1, Definition 4.2, Lemma 4.3, Proposition 4.4 |
+| `TicTacToe/Sound.lean` | soundness of the checker, with Lemma 5.3 |
+| `TicTacToe/Compress.lean` | Lemma 4.2, Definition 4.3, Lemma 4.5, Proposition 4.6 |
 | `TicTacToe/Opening.lean` | Table 1, the choice of fibres, the symmetry 1 ↔ 2 |
-| `Certificate/*.lean`, `data/` | Proposition 5.1, one module for each row of Table 1 |
+| `Certificate/*.lean`, `data/` | Proposition 5.2, one module for each row of Table 1 |
 | `Main.lean` | Theorem 1.1 |
 
 Difference from the paper: `V' ≤ V` is witnessed by an explicit relabelling of
