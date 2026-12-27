@@ -535,8 +535,9 @@ Inspecting the three cases in~(ii):
 \begin{itemize}
     \item If $V'$ is isolated, Lemma~\ref{lem:compress} implies $q$ is isolated from $T_{\mu'}$, and Theorem~\ref{thm:lifting} applied to~(i) and $\mu'$ gives X a winning strategy from $(\mu'^* X, \mu'^* O \cup \{q\}) = (\mu^* X, \mu^* O \cup \{q\})$.
     \item If $P[V'] \in \mathcal{W}$, Lemma~\ref{lem:compress} gives $(\mu^* X, \mu^* O \cup \{q\}) = (\mu'_q)^*(P[V'])$, and Theorem~\ref{thm:lifting} applied to $P[V']$ and $\mu'_q$ gives X a winning strategy.
-    \item Otherwise, $\rho_{V'} = \pi_{V'}^*(e)$ for some $e \in E$, in which case $q = (\mu'_q)^*(\rho_{V'}) = (\mu'_q)^*(\pi_{V'}^*(e)) = \mu'^*(e)$. \qedhere
+    \item Otherwise, $\rho_{V'} = \pi_{V'}^*(e)$ for some $e \in E$, in which case $q = (\mu'_q)^*(\rho_{V'}) = (\mu'_q)^*(\pi_{V'}^*(e)) = \mu'^*(e)$.
 \end{itemize}
+In the first two cases, Theorem~\ref{thm:lifting} bounds the number of moves X needs by a finite constant depending only on $P$ or on $P[V']$, respectively. Since there are finitely many quadruples $V'$ of non-empty subsets of $Q$, the maximum of these bounds over $P$ and all quadruples $V'$ for which $P[V'] \in \mathcal{W}$ is a finite constant depending only on $P$.
 \end{proof}
 
 \section{The Strategy and Computation}\label{sec:computation}
@@ -606,7 +607,7 @@ Moreover, the resulting winning strategies from Proposition~\ref{prop:compress} 
 Let $|I| \ge 4$ (in particular, $I = \{1, \dots, d\}$ for any $d \ge 4$). In every position of Proposition~\ref{prop:comp}, O has at most two stones and hence no winning cell. After X plays $0^I$, O replies with $p_1 = \mu^*(\hat{p}_1)$, and X plays $\mu^*(\hat{x}_2)$, Proposition~\ref{prop:compress} and the first half of Proposition~\ref{prop:comp} show that for every legal second reply of O, either X immediately obtains a winning strategy, or the position is the image of $(\{0000, \hat{x}_2\}, \{\hat{p}_1, e\})$ under $\mu'$ for one of the $47$ exceptional replies $e$. In the latter case, X plays $\mu'^*(\hat{x}_3)$, and Proposition~\ref{prop:compress} with the second half of Proposition~\ref{prop:comp} ($S = E = \emptyset$) gives X a winning strategy after every third reply of O. The $25$-move bound is the maximum number of X moves across all winning trees in the verified certificate, including the opening and final winning moves.
 \end{proof}
 
-\subsection{Size of the Computation and Critical-Cell Pruning}
+\subsection{Size of the Computation}
 
 Proposition~\ref{prop:comp} involves $21 + 47 = 68$ positions $P$, each with $(2^4 - 1)^4 = 50\,625$ quadruples $V$ of non-empty subsets of $Q$. Since any quadruple with $\vert{}V_k\vert{} \ge 3$ for some $k$ is isolated, every non-isolated quadruple has dimension $\vert{}K(V)\vert{} = \sum_{k=1}^4 \vert{}V_k\vert{} \le 8$. In total, $109\,649$ positions are certified to lie in $\mathcal{W}$.
 
