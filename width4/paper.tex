@@ -25,6 +25,7 @@
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
 
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -48,16 +49,16 @@ Fix integers $n \ge 2$ and $d \ge 1$. In the positional game $n^d$, the $d$-dime
 
 By the classical strategy-stealing argument---an extra stone cannot hurt X, so O cannot have a winning strategy---every finite board $n^d$ is either a first-player win or a draw. The central problem is to determine, for each fixed width $n$, the dimensions $d$ in which X wins.
 
-For each $n \ge 2$, the \emph{Hales--Jewett number} $\HJ(n, 2)$ is the least $d$ such that every $2$-colouring of $\{0, \dots, n-1\}^d$ contains a monochromatic line. By the Hales--Jewett theorem~\cite{HJ63}, $\HJ(n, 2)$ is finite, so no drawn final position exists for $d \ge \HJ(n, 2)$, and strategy stealing guarantees a win for X. However, this argument gives neither an explicit strategy nor a practical threshold. Beck~\cite[Section~3]{Beck08} highlights how little is known for $n = 5$, asking whether $5^4$ is a first-player win and calling known upper bounds on the least winning dimension ``embarrassingly poor.''
+For each $n \ge 2$, the \emph{Hales--Jewett number} $\HJ(n, 2)$ is the least $d$ such that every $2$-coloring of $\{0, \dots, n-1\}^d$ contains a monochromatic line. By the Hales--Jewett theorem~\cite{HJ63}, $\HJ(n, 2)$ is finite, so no drawn final position exists for $d \ge \HJ(n, 2)$, and strategy stealing guarantees a win for X. However, this argument gives neither an explicit strategy nor a practical threshold. Beck~\cite[Section~3]{Beck08} highlights how little is known for $n = 5$, asking whether $5^4$ is a first-player win and calling known upper bounds on the least winning dimension ``embarrassingly poor.''
 
 Previously, the winning dimensions of $n^d$ were completely classified only for $n \in \{2, 3\}$:
 \begin{itemize}
-    \item For $n = 2$, any two distinct cells form a line, so X wins on move~$2$ for all $d \ge 1$.
+    \item For $n = 2$, any two cells form a line, so $2^1$ is a draw and X wins on move~$2$ for all $d \ge 2$.
     \item For $n = 3$, $3^1$ and $3^2$ are draws while $\HJ(3, 2) = 3$, so X wins $3^d$ if and only if $d \ge 3$.
     \item For $n = 4$, $4^1$ and $4^2$ are draws, and Patashnik~\cite{Pat80} proved via computer search that X wins $4^3$ (``Qubic''); see also Allis and Schoo~\cite{AS92}. For high dimensions, X wins for $d \ge \HJ(4, 2)$, where Lavrov~\cite{Lav16} proved $\HJ(4, 2) \le 10^{11}$, and Mouhib~\cite{Mou26} recently lowered this to $134$.
 \end{itemize}
 
-The intermediate range $4 \le d < \HJ(4, 2)$ has resisted both direct search and Ramsey theory. Explicit $2$-colourings of $4^d$ without a monochromatic line exist for $d \in \{4, 5, 6\}$~\cite{GH02, CFR26}, placing these dimensions beyond the Hales--Jewett argument. Moreover, a first-player win in dimension $d$ does not obviously lift to dimension $d + 1$. Adding coordinates introduces new lines for both players, which may allow O to abandon a lower-dimensional slice and complete a line elsewhere before X wins within the slice. Golomb and Hales~\cite[Section~8]{GH02} conjectured that the winning dimensions exhibit \emph{row convexity}: for fixed width $n$, if $n^d$ is a draw, then $n^{d-1}$ is also a draw.
+The intermediate range $4 \le d < \HJ(4, 2)$ has resisted both direct search and Ramsey theory. Explicit $2$-colorings of $4^d$ without a monochromatic line exist for $d \in \{4, 5, 6\}$~\cite{GH02, CFR26}, placing these dimensions beyond the Hales--Jewett argument. Moreover, a first-player win in dimension $d$ does not obviously lift to dimension $d + 1$. Adding coordinates introduces new lines for both players, which may allow O to abandon a lower-dimensional slice and complete a line elsewhere before X wins within the slice. Golomb and Hales~\cite[Section~8]{GH02} conjectured that the winning dimensions exhibit \emph{row convexity}: for fixed width $n$, if $n^d$ is a draw, then $n^{d-1}$ is also a draw.
 
 Our main result settles width $4$ by an explicit strategy independent of Patashnik's proof.
 
@@ -78,7 +79,7 @@ Width $4$ is thus the first width whose winning dimensions are completely determ
 Avadhanam and Jena~\cite{AJ21} define the \emph{win number} $w(n)$ as the least $d_0$ such that X wins $n^d$ for all $d \ge d_0$. Because row convexity remains open for $n \ge 5$, it is not known in general whether this eventual winning dimension $w(n)$ equals the least winning dimension of $n^d$; Corollary~\ref{cor:main} establishes that both values equal $3$ for $n = 4$. An analogous question on affine spaces over finite fields is studied in~\cite{BGL26}, where equality between the least and eventual winning dimensions likewise remains open. Patashnik~\cite{Pat80} previously recorded two heuristic threshold conjectures, modifying proposals of Gammill and Citrenbaum~\cite{Beck08}: that $n^d$ is a draw if and only if the board has more cells than lines, and that X wins whenever $d > n$. Both are consistent with Corollary~\ref{cor:main} for $n = 4$, though both have infinitely many counterexamples~\cite[Section~34]{Beck08}.
 
 \paragraph{Overview of the proof.}
-To prevent O from winning outside a lower-dimensional sub-board, we restrict X to \emph{threat-based} winning strategies: whenever O is not forced to block a threat, any reply outside the sub-board allows X to win via a forced sequence of threats within the sub-board. Section~\ref{sec:lines} establishes that any line outside a sub-board obtained by setting groups of coordinates equal meets the sub-board in at most one cell (Lemma~\ref{lem:lines}). Section~\ref{sec:lifting} uses this to prove Theorem~\ref{thm:lifting}, lifting any threat-based win to all higher-dimensional (or infinite-dimensional) boards. Section~\ref{sec:compression} collapses arbitrary O replies in all dimensions $d \ge 4$ into finitely many configurations in dimension at most $8$ (Proposition~\ref{prop:compress}). Section~\ref{sec:computation} tabulates X's first few up to symmetry, deduces Theorem~\ref{thm:main} by resolving the resulting configurations via computer search (Proposition~\ref{prop:comp}), and summarizes the verification in Rust and Lean~4.
+To prevent O from winning outside a lower-dimensional sub-board, we restrict X to \emph{threat-based} winning strategies: whenever O is not forced to block a threat, any reply outside the sub-board allows X to win via a forced sequence of threats within the sub-board. Section~\ref{sec:lines} establishes that any line outside a sub-board obtained by setting groups of coordinates equal meets the sub-board in at most one cell (Lemma~\ref{lem:lines}). Section~\ref{sec:lifting} uses this to prove Theorem~\ref{thm:lifting}, lifting any threat-based win to all higher-dimensional (or infinite-dimensional) boards. Section~\ref{sec:compression} collapses arbitrary O replies in all dimensions $d \ge 4$ into finitely many configurations in dimension at most $8$ (Proposition~\ref{prop:compress}). Section~\ref{sec:computation} tabulates X's first few moves up to symmetry, deduces Theorem~\ref{thm:main} by resolving the resulting configurations via computer search (Proposition~\ref{prop:comp}), and summarizes the verification in Rust and Lean~4.
 
 \section{Lines and Sub-Boards}\label{sec:lines}
 
@@ -92,13 +93,21 @@ t & \text{if } i \in A^+, \\
 \gamma_i & \text{if } i \in I \setminus (A^+ \cup A^-).
 \end{cases}
 \]
-We call $A^+ \cup A^-$ the \emph{active set} of $L$. Exchanging $A^+$ and $A^-$ yields the same line, parameterized by $\bar{t}$. For example, on $Q^3$, taking $A^+ = \{1\}$, $A^- = \{3\}$, and $\gamma_2 = 1$ gives $\{013, 112, 211, 310\}$.
+We call $A^+ \cup A^-$ the \emph{active set} of $L$. Exchanging $A^+$ and $A^-$ yields the same line, parameterized by $\bar{t}$.
+
+\begin{example}\label{ex:line}
+On $Q^3$, taking $A^+ = \{1\}$, $A^- = \{3\}$, and $\gamma_2 = 1$ gives the line $\{013, 112, 211, 310\}$.
+\end{example}
 
 Given non-empty index sets $I, K$ and a surjection $\mu \colon I \to K$, define the \emph{pullback map} $\mu^* \colon Q^K \to Q^I$ by $\mu^*(y) \colonequals y \circ \mu$ for $y \in Q^K$ (see Figure~\ref{fig:maps}). Since $\mu$ is surjective, each entry $y_k$ is recovered as $\mu^*(y)_i$ for any $i \in I$ with $\mu(i) = k$; hence $\mu^*$ is injective and maps every line of $Q^K$ to a line of $Q^I$. Its image
 \[
 T_\mu \colonequals \mu^*(Q^K) = \{x \in Q^I : x_i = x_j \text{ whenever } \mu(i) = \mu(j)\}
 \]
-consists of all cells constant on each fibre $\mu^{-1}(k)$, $k \in K$, and is called a \emph{sub-board} of $Q^I$. For instance, if $I = \{1, \dots, 5\}$, $K = \{1, \dots, 4\}$, and $\mu$ fixes $1, 2, 3$ while sending $4, 5 \mapsto 4$, then $\mu^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_3 y_4 y_4$ embeds $Q^4$ as the diagonal slice $\{x \in Q^5 : x_4 = x_5\}$. Figure~\ref{fig:pullback} shows a smaller example, embedding $Q^2$ in $Q^3$.
+consists of all cells constant on each \textit{fiber} $\mu^{-1}(k)$, $k \in K$, and is called a \emph{sub-board} of $Q^I$.
+
+\begin{example}\label{ex:pullback}
+If $I = \{1, \dots, 5\}$, $K = \{1, \dots, 4\}$, and $\mu$ fixes $1, 2, 3$ while sending $4, 5 \mapsto 4$, then $\mu^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_3 y_4 y_4$ embeds $Q^4$ as the diagonal slice $\{x \in Q^5 : x_4 = x_5\}$. Figure~\ref{fig:pullback} shows a smaller example, embedding $Q^2$ in $Q^3$.
+\end{example}
 
 \begin{figure}[ht]
 \centering
@@ -128,7 +137,7 @@ consists of all cells constant on each fibre $\mu^{-1}(k)$, $k \in K$, and is ca
 \draw[->, very thick] (-1.7,1.75) -- node[above] {$\mu^*$} (1.7,1.75);
 \draw[->, thick] (2.4,0) -- node[above] {$\mu$} (-2.8,0);
 \end{tikzpicture}
-\caption{The sets $I$, $K$, $Q$ and the maps between them. Each arrow from $K$ to $Q$ is a cell of $Q^K$, and each arrow from $I$ to $Q$ is a cell of $Q^I$. The map $\mu$ sends elements of $I$ to elements of $K$, whereas $\mu^*$ sends arrows to arrows: it takes each cell $y \colon K \to Q$ to a cell $\mu^*(y) \colon I \to Q$.}
+\caption{The sets $I$, $K$, $Q$ and the maps between them. Each arrow from $K$ to $Q$ is a cell of $Q^K$, and each arrow from $I$ to $Q$ is a cell of $Q^I$. The map $\mu$ sends elements of $I$ to elements of $K$, whereas $\mu^*$ sends cells of $Q^K$ to cells of $Q^I$, taking each cell $y \colon K \to Q$ to a cell $\mu^*(y) \colon I \to Q$.}
 \label{fig:maps}
 \end{figure}
 
@@ -167,7 +176,7 @@ consists of all cells constant on each fibre $\mu^{-1}(k)$, $k \in K$, and is ca
   \node[font=\normalsize] at (2.75,8.05) {$Q^3$};
 \end{scope}
 \end{tikzpicture}
-\caption{The pullback map $\mu^*(y_1 y_2) = y_1 y_2 y_2$ for $I = \{1, 2, 3\}$, $K = \{1, 2\}$, and $\mu$ sending $1 \mapsto 1$ and $2, 3 \mapsto 2$. Left: the board $Q^2$. Right: the board $Q^3$, drawn as its four slices $x_3 = 0, 1, 2, 3$. Each cell of $Q^2$ and its image in $Q^3$ have the same colour; the coloured cells on the right form the sub-board $T_\mu = \{x \in Q^3 : x_2 = x_3\}$.}
+\caption{The pullback map $\mu^*(y_1 y_2) = y_1 y_2 y_2$ for $I = \{1, 2, 3\}$, $K = \{1, 2\}$, and $\mu$ sending $1 \mapsto 1$ and $2, 3 \mapsto 2$. Left: the board $Q^2$. Right: the board $Q^3$, drawn as its four slices $x_3 = 0, 1, 2, 3$. Each cell of $Q^2$ and its image in $Q^3$ have the same color; the colored cells on the right form the sub-board $T_\mu = \{x \in Q^3 : x_2 = x_3\}$.}
 \label{fig:pullback}
 \end{figure}
 
@@ -187,7 +196,7 @@ Let $I$ and $K$ be non-empty index sets, and let $\mu \colon I \to K$ be a surje
     \item if exactly one of $i, j$ were active, one coordinate would vary between $s$ and $t$ while the other remained constant, a contradiction;
     \item if $i \in A^+$ and $j \in A^-$, then $s = L(s)_i = L(s)_j = \bar{s}$, contradicting $s \neq \bar{s}$.
 \end{itemize}
-Hence $i$ and $j$ belong to the same set among $A^+$, $A^-$, and $I \setminus (A^+ \cup A^-)$, with equal constants $\gamma_i = \gamma_j$ when inactive. Consequently, $L(u)_i = L(u)_j$ for every $u \in Q$. Since $i, j$ were arbitrary, we have $L(u) \in T_\mu$ for all $u \in Q$. Since $\mu$ is surjective, each $k \in K$ has a non-empty fibre $\mu^{-1}(k)$ contained in $A^+$, in $A^-$, or in $I \setminus (A^+ \cup A^-)$ with a single constant value $\gamma'_k$. Setting $B^+ \colonequals \mu(A^+)$ and $B^- \colonequals \mu(A^-)$ gives disjoint subsets of $K$, not both empty, which together with the constants $\gamma'_k$ define a line $L'$ of $Q^K$ satisfying $\mu^*(L') = L$. Uniqueness of $L'$ follows from the injectivity of $\mu^*$.
+Hence $i$ and $j$ belong to the same set among $A^+$, $A^-$, and $I \setminus (A^+ \cup A^-)$, with equal constants $\gamma_i = \gamma_j$ when inactive. Consequently, $L(u)_i = L(u)_j$ for every $u \in Q$. Since $i, j$ were arbitrary, we have $L(u) \in T_\mu$ for all $u \in Q$. Since $\mu$ is surjective, each $k \in K$ has a non-empty fiber $\mu^{-1}(k)$ contained in $A^+$, in $A^-$, or in $I \setminus (A^+ \cup A^-)$ with a single constant value $\gamma'_k$. Setting $B^+ \colonequals \mu(A^+)$ and $B^- \colonequals \mu(A^-)$ gives disjoint subsets of $K$, not both empty, which together with the constants $\gamma'_k$ define a line $L'$ of $Q^K$ satisfying $\mu^*(L') = L$. Uniqueness of $L'$ follows from the injectivity of $\mu^*$.
 \end{proof}
 
 \section{Threat-Based Wins and the Lifting Theorem}\label{sec:lifting}
@@ -207,7 +216,7 @@ for some integer $r \ge 1$ such that, when X and O alternately play these cells 
 \end{enumerate}
 \end{definition}
 
-A forced win of length $r$ wins in at most $r + 1$ moves: after each $x_m$ ($m < r$), O has no immediate win and must block at $o_m$; after $x_r$, O can block only one of X's two winning cells. Next, we define a class of positions from which X's winning strategy lifts to higher dimensions.
+A forced win of length $r$ wins in at most $r + 1$ moves: after each $x_m$ ($m < r$), O has no immediate win and must block at $o_m$; after $x_r$, O can block only one of X's two winning cells. In particular, a move creating two winning cells for X while leaving O with none is a forced win with $r = 1$. Next, we define a class of positions from which X's winning strategy lifts to higher dimensions.
 
 \begin{definition}[Threat-based win]\label{def:W}
 We define $\mathcal{W}$ inductively as the smallest class of positions with X to move (on any board $Q^K$, $K \neq \emptyset$) that is closed under two rules. First, every position with a forced win belongs to $\mathcal{W}$. Second, $P = (X, O)$ on $Q^K$ belongs to $\mathcal{W}$ if there is an empty cell $y \in Q^K$ such that, after X plays $y$, player O has no winning cell and one of the following holds:
@@ -218,65 +227,209 @@ We define $\mathcal{W}$ inductively as the smallest class of positions with X to
 We call a position in $\mathcal{W}$ a \emph{threat-based win}.
 \end{definition}
 
-A safe move creating two distinct winning cells for X needs no separate clause, as it is a forced win with $r = 1$. By structural induction, X wins on $Q^K$ from every position in $\mathcal{W}$. To lift such strategies to $Q^I$, we also allow one extra O stone outside $T_\mu$ that shares no line with $T_\mu$.
+By induction on the definition of $\mathcal{W}$, X wins on $Q^K$ from every position in $\mathcal{W}$: in~(a), O must block at $c$ or lose immediately, leaving a position in $\mathcal{W}$; and in~(b), every legal O reply $z \in Q^K$ leaves a position in $\mathcal{W}$. When lifting such strategies to $Q^I$ (Theorem~\ref{thm:lifting}), X can even afford to let O start with one extra stone outside $T_\mu$, provided that stone is isolated from $T_\mu$ in the following sense.
 
 \begin{definition}[Isolated cell]\label{def:isolated}
 Let $I$ and $K$ be non-empty index sets, let $\mu \colon I \to K$ be a surjection, and let $q \in Q^I$. We say that $q$ is \emph{isolated from $T_\mu$} if $q \notin T_\mu$ and no line of $Q^I$ contains both $q$ and a cell of $T_\mu$.
 \end{definition}
 
-A simple sufficient condition for isolation will also be used in Section~\ref{sec:computation}: if $q \in Q^I$ takes at least three distinct values on some fibre $\mu^{-1}(k)$, then $q$ is isolated from $T_\mu$. Indeed, $q \notin T_\mu$, and if a line $L$ contained both $q = L(s)$ and $z = L(t) \in T_\mu$ ($s \neq t$), then $L(t)$ is constant on $\mu^{-1}(k)$; since $t \neq \bar{t}$, the fibre $\mu^{-1}(k)$ cannot meet both $A^+$ and $A^-$, so at parameter $s$ the coordinates of $q$ in $\mu^{-1}(k)$ take at most two values (the inactive value $z_k$ and at most one active value, $s$ or $\bar{s}$). For example, on $T_\mu = \{x \in Q^6 : x_4 = x_5 = x_6\}$, the cell $000012$ is isolated from $T_\mu$, whereas $000001$ is not (it shares the line $\{000000, 000001, 000002, 000003\}$ with $000000 \in T_\mu$).
+Figure~\ref{fig:isolated} shows an example of each kind.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round, >=stealth, font=\small]
+% \slices{q}{extra drawing commands}, with q given as x1/x2/x3.
+\newcommand{\slices}[2]{
+  \begin{scope}[x={(0.62cm,0cm)}, y={(0.27cm,0.27cm)}, z={(0cm,1.2cm)}]
+    \foreach \a/\b/\c in {0/0/0,1/1/1,2/2/2,3/3/3} \fill[pull0!75!white] (\a,\b,\c) -- ++(1,0,0) -- ++(0,1,0) -- ++(-1,0,0) -- cycle;
+    \foreach \a/\b/\c in {#1} \fill[pull1!85!white] (\a,\b,\c) -- ++(1,0,0) -- ++(0,1,0) -- ++(-1,0,0) -- cycle;
+    \foreach \c in {0,...,3} \foreach \t in {0,...,4} \draw (\t,0,\c) -- (\t,4,\c) (0,\t,\c) -- (4,\t,\c);
+    #2
+  \end{scope}}
+\slices{0/1/2}{
+    \draw[->] (0,-0.7,0) -- (1.5,-0.7,0) node[right] {$x_1$};
+    \draw[->] (-0.35,0,0) -- (-0.35,1.8,0) node[above] {$x_2$};}
+\node at (1.78,5) {isolated};
+\begin{scope}[shift={(5.3,0)}]
+  \slices{0/0/1}{
+    \draw[semithick] (0.5,0.5,0) -- (0.5,0.5,3) (0.5,0.5,1) -- (3.5,3.5,1);
+    \foreach \a/\b/\c in {0/0/0,0/0/1,0/0/2,0/0/3,1/1/1,2/2/1,3/3/1} \fill (\a+0.5,\b+0.5,\c) circle[radius=1.2pt];}
+  \node at (1.78,5) {not isolated};
+\end{scope}
+\foreach \c in {0,...,3} \node at (4.42,1.2*\c+0.54) {$x_3 = \c$};
+\end{tikzpicture}
+\caption{An isolated and a non-isolated cell of $Q^3$ for the sub-board $T_\mu = \{000, 111, 222, 333\}$, where $I = \{1, 2, 3\}$ and $|K| = 1$. The board is drawn as its four slices $x_3 = 0, 1, 2, 3$. Blue cells form $T_\mu$, and the orange cell is $q$. Left: $q = 012$, and no line through $q$ meets $T_\mu$. Right: $q = 001$, and the two lines drawn through $q$ meet $T_\mu$ at $000$ and $111$.}
+\label{fig:isolated}
+\end{figure}
+
+A simple sufficient condition for isolation will also be used in Section~\ref{sec:computation}: if $q \in Q^I$ takes at least three distinct values on some fiber $\mu^{-1}(k)$, then $q$ is isolated from $T_\mu$. Indeed, $q \notin T_\mu$. Suppose for contradiction that a line $L$ contains both $q = L(s)$ and $z = L(t) \in T_\mu$ ($s \neq t$). Since $L(t) \in T_\mu$ is constant on $\mu^{-1}(k)$, the fiber cannot contain both an index $i \in A^+$, where $L(t)_i = t$, and an index $j \in A^-$, where $L(t)_j = \bar{t}$, as $t \neq \bar{t}$. Consequently, the coordinates of $q$ in $\mu^{-1}(k)$ take at most two values: the constant value of $z$ on $\mu^{-1}(k)$, for inactive coordinates, and at most one active value ($s$ or $\bar{s}$), a contradiction.
+
+\begin{example}\label{ex:isolated}
+On $T_\mu = \{x \in Q^6 : x_4 = x_5 = x_6\}$, the cell $000012$ is isolated from $T_\mu$, whereas $000001$ is not, as it shares the line $\{000000, 000001, 000002, 000003\}$ with $000000 \in T_\mu$.
+\end{example}
 
 \begin{theorem}[Lifting Theorem]\label{thm:lifting}
-Let $K$ be a finite non-empty index set, let $I$ be a non-empty index set, let $\mu \colon I \to K$ be a surjection, and let $P = (X, O)$ be a position on $Q^K$ belonging to $\mathcal{W}$. Then X, to move, has a winning strategy on $Q^I$ from $(\mu^* X, \mu^* O)$, and also from $(\mu^* X, \mu^* O \cup \{q\})$ for every cell $q \in Q^I$ isolated from $T_\mu$. Moreover, the number of moves X needs is bounded by a finite constant depending only on $P$.
+Let $K$ be a finite non-empty index set, let $I$ be a non-empty index set, let $\mu \colon I \to K$ be a surjection, and let $P = (X, O)$ be a position on $Q^K$ belonging to $\mathcal{W}$. Then, with X to move, X has a winning strategy on $Q^I$ from $(\mu^* X, \mu^* O)$, and also from $(\mu^* X, \mu^* O \cup \{q\})$ for every cell $q \in Q^I$ isolated from $T_\mu$. Moreover, the number of moves X needs to win is bounded by a finite constant depending only on $P$.
 \end{theorem}
 
 \begin{proof}
-Player X plays exclusively inside $T_\mu$, mirroring the strategy on $Q^K$. We proceed by structural induction along Definition~\ref{def:W}.
-
-Define an inductive move-count bound $M(P)$ for each $P \in \mathcal{W}$ on the finite board $Q^K$:
+Player X plays exclusively inside $T_\mu$, mirroring the strategy on $Q^K$. By induction on the definition of $\mathcal{W}$ (Definition~\ref{def:W}), it suffices to verify the theorem in each of the three clauses defining $\mathcal{W}$, assuming it already holds for the subsequent positions in clauses~(a) and~(b). To bound the number of moves, fix for each $P \in \mathcal{W}$ a clause of Definition~\ref{def:W} that it satisfies, with the corresponding moves, and define $M(P)$ recursively:
 \begin{itemize}
     \item if $P$ has a forced win of length $r$, set $M(P) \colonequals r + 1$;
     \item in case~(a), with move $y$, forced reply $c$, and resulting position $P'$, set $M(P) \colonequals 1 + M(P')$;
-    \item in case~(b), with move $y$, reserve forced win of length $r$, and resulting positions $P_z$ after each empty reply $z \in Q^K$, set $M(P) \colonequals 1 + \max\big(r + 1,\, \max_{z} M(P_z)\big)$.
+    \item in case~(b), with move $y$, a forced win of length $r$ if O were to pass, and resulting positions $P_z$ after each empty reply $z \in Q^K$, set $M(P) \colonequals 1 + \max\big(r + 1,\, \max_{z} M(P_z)\big)$.
 \end{itemize}
 Since $K$ is finite, the maximum over $z$ is finite, so $M(P) < \infty$ depends only on $P$.
 
-Throughout play, stones inside $T_\mu$ form the $\mu^*$-image of a position on $Q^K$, and by Lemma~\ref{lem:lines}(b) the lines in $T_\mu$ are precisely the $\mu^*$-images of lines of $Q^K$, so threats inside $T_\mu$ match those on $Q^K$. Every line $L \not\subseteq T_\mu$ satisfies $|L \cap T_\mu| \le 1$ by Lemma~\ref{lem:lines}(b); thus $L$ can furnish a winning cell for O (requiring three O stones on $L$) only if O holds at least two cells of $L$ outside $T_\mu$.
+At every turn, the stones inside $T_\mu$ form the image of a position on $Q^K$ under $\mu^*$, and by Lemma~\ref{lem:lines}(b), the lines in $T_\mu$ are precisely the images of the lines of $Q^K$ under $\mu^*$, so threats inside $T_\mu$ match those on $Q^K$. Every line $L \not\subseteq T_\mu$ satisfies $|L \cap T_\mu| \le 1$ by Lemma~\ref{lem:lines}(b); thus $L$ can contain three O stones, and hence a winning cell for O, only if O holds at least two cells of $L$ outside $T_\mu$.
 
-Assume the current position on $Q^I$ is $(\mu^* X, \mu^* O)$ or $(\mu^* X, \mu^* O \cup \{q\})$ with $q$ isolated from $T_\mu$. Initially O holds at most one stone outside $T_\mu$, so no line $L \not\subseteq T_\mu$ gives O a winning cell.
+Assume the current position on $Q^I$ is $(\mu^* X, \mu^* O)$ or $(\mu^* X, \mu^* O \cup \{q\})$, with $q$ isolated from $T_\mu$. Initially, O holds at most one stone outside $T_\mu$---namely $q$, if present---so no line $L \not\subseteq T_\mu$ gives O a winning cell.
 
-\emph{Base case (forced win).} If $P$ has a forced win $(x_1, o_1, \dots, x_r)$ on $Q^K$, then X plays $\mu^*(x_1), \dots, \mu^*(x_r)$. While O replies at $\mu^*(o_m)$, O holds at most one stone outside $T_\mu$ (namely $q$, if present), so O has no winning cell outside $T_\mu$, and none inside $T_\mu$ by Definition~\ref{def:forced}(i). If O ever fails to reply at $\mu^*(o_m)$, O cannot have just won and X wins immediately at $\mu^*(o_m)$. After $\mu^*(x_r)$, X has two winning cells in $T_\mu$ and O has none, so X wins in at most $r + 1 = M(P)$ moves.
+\emph{Base case.} If $P$ has a forced win $(x_1,\allowbreak o_1,\allowbreak \dots,\allowbreak x_r)$ on $Q^K$, then X plays $\mu^*(x_1)$, \dots, $\mu^*(x_r)$. While O replies at $\mu^*(o_m)$, O still holds at most one stone outside $T_\mu$, so no line $L \not\subseteq T_\mu$ gives O a winning cell, and no line inside $T_\mu$ does by Definition~\ref{def:forced}(i). If O ever fails to reply at $\mu^*(o_m)$, O cannot have just won, and X wins immediately at $\mu^*(o_m)$. After $\mu^*(x_r)$, X has two winning cells in $T_\mu$, and O has none, so X wins in at most $r + 1 = M(P)$ moves.
 
-\emph{Case~(a) (forcing move).} Player X plays $\mu^*(y)$, leaving O with no winning cell on $Q^I$. If O does not reply at $\mu^*(c)$, X wins immediately at $\mu^*(c)$; otherwise the resulting position is the $\mu^*$-image of $P'$ (possibly with $q$), and induction gives a win in at most $1 + M(P') = M(P)$ moves.
+\emph{Case~(a).} Player X plays $\mu^*(y)$, leaving O with no winning cell on $Q^I$. If O does not reply at $\mu^*(c)$, X wins immediately at $\mu^*(c)$. Otherwise, the resulting position is the image of $P'$ under $\mu^*$, possibly with $q$. By the induction hypothesis applied to $P'$, X has a winning strategy from this position in at most $M(P')$ further moves, and hence wins in at most $1 + M(P') = M(P)$ moves in total.
 
-\emph{Case~(b) (quiet move with a reserve forced win).} Player X plays $\mu^*(y)$, leaving O with no winning cell on $Q^I$, and O replies at an empty cell $z \in Q^I$.
+\emph{Case~(b).} Player X plays $\mu^*(y)$, leaving O with no winning cell on $Q^I$, and O replies at an empty cell $z \in Q^I$.
 \begin{itemize}
-    \item If $z = \mu^*(z') \in T_\mu$ for an empty $z' \in Q^K$, the resulting position is $(\mu^* X', \mu^* O')$ or $(\mu^* X', \mu^* O' \cup \{q\})$ for $P_{z'} = (X', O') \in \mathcal{W}$, and induction gives a win in at most $1 + M(P_{z'}) \le M(P)$ moves.
-    \item If $z \notin T_\mu$, X executes inside $T_\mu$ the $\mu^*$-image of the reserve forced win of length $r$. Since $z, q \notin T_\mu$, every cell of this forced win lies in $T_\mu$ and remains empty. While O answers the threats inside $T_\mu$, the only O stones outside $T_\mu$ are $z$ and possibly $q$. A line $L \not\subseteq T_\mu$ giving O a winning cell would need at least two O stones outside $T_\mu$ and one inside $T_\mu$, hence would contain $z$, $q$, and a cell of $T_\mu$, contradicting that $q$ is isolated from $T_\mu$. Thus O never acquires a winning cell (and ignoring any threat $\mu^*(o_m)$ loses immediately), so X wins in at most $1 + (r + 1) \le M(P)$ moves. \qedhere
+    \item If $z = \mu^*(z') \in T_\mu$ for an empty $z' \in Q^K$, the resulting position is $(\mu^* X', \mu^* O')$ or $(\mu^* X', \mu^* O' \cup \{q\})$ for $P_{z'} = (X', O') \in \mathcal{W}$. By the induction hypothesis applied to $P_{z'}$, X has a winning strategy from this position in at most $M(P_{z'})$ further moves, and hence wins in at most $1 + M(P_{z'}) \le M(P)$ moves in total.
+    \item If $z \notin T_\mu$, X plays inside $T_\mu$ the image under $\mu^*$ of the forced win of length $r$ that X would have on $Q^K$ if O passed. Since $z, q \notin T_\mu$, every cell of this forced win lies in $T_\mu$ and remains empty. While O answers the threats inside $T_\mu$, the only O stones outside $T_\mu$ are $z$ and possibly $q$. A line $L \not\subseteq T_\mu$ giving O a winning cell would need two O stones outside $T_\mu$ and one inside $T_\mu$. Such a line would therefore contain $z$, $q$, and a cell of $T_\mu$, contradicting that $q$ is isolated from $T_\mu$. Thus O never acquires a winning cell, and ignoring any threat $\mu^*(o_m)$ loses immediately, so X wins in at most $1 + (r + 1) \le M(P)$ moves. \qedhere
 \end{itemize}
 \end{proof}
 
 \section{Compressing All Dimensions to Finitely Many Positions}\label{sec:compression}
 
-To apply Theorem~\ref{thm:lifting} uniformly across all $|I| \ge 4$, we compress an arbitrary O reply $q \in Q^I$ into one of finitely many configurations on a small finite board in two steps: \emph{fibre refinement} (splitting fibres by the symbols $q$ takes on them) and \emph{twin reduction} (reassigning indices among coordinates indistinguishable to existing stones).
+To apply Theorem~\ref{thm:lifting} across all $|I| \ge 4$, we compress an arbitrary O reply $q \in Q^I$ into one of finitely many configurations on a small finite board. First, we partition each fiber into sub-fibers on which $q$ is constant (\textit{fiber refinement}). Then, whenever two fibers agree on all existing stones, we reassign indices between them to reduce the number of sub-fibers without changing the position (\textit{twin reduction}).
 
-Let $K_4 \colonequals \{1, 2, 3, 4\}$, and write cells of $Q^{K_4}$ as four-letter words such as $0112$. For a quadruple $V = (V_1, V_2, V_3, V_4)$ of non-empty subsets of $Q$, define:
+Let $K_4 \colonequals \{1, 2, 3, 4\}$, and write cells of $Q^{K_4}$ as four-letter words, such as $0112$. For a quadruple $V = (V_1, V_2, V_3, V_4)$ of non-empty subsets of $Q$, define:
 \begin{itemize}
-    \item the finite index set $K(V) \colonequals \{(k, v) : k \in K_4,\, v \in V_k\}$ (of size $\sum_{k=1}^4 |V_k|$);
-    \item the projection $\pi_V \colon K(V) \to K_4$ by $\pi_V(k, v) \colonequals k$;
+    \item the finite index set $K(V) \colonequals \{(k, v) : k \in K_4,\, v \in V_k\}$, of size $\sum_{k=1}^4 |V_k|$;
+    \item the surjection $\pi_V \colon K(V) \to K_4$ by $\pi_V(k, v) \colonequals k$;
     \item the cell $\rho_V \in Q^{K(V)}$ by $\rho_V(k, v) \colonequals v$.
 \end{itemize}
-Here $V_k$ records the symbols an O reply $q \in Q^I$ takes on the $k$-th fibre of $\mu \colon I \to K_4$, so $K(V)$ refines the four fibres just enough that $q$ is constant on each sub-fibre. For example, if $I = \{1, \dots, 6\}$, $\mu$ sends $1 \mapsto 1$, $\{2, 3, 4\} \mapsto 2$, $5 \mapsto 3$, $6 \mapsto 4$, and $q = 002013$, then $V = (\{0\}, \{0, 2\}, \{1\}, \{3\})$ and $|K(V)| = 5$, with
+Given a surjection $\mu \colon I \to K_4$ and an O reply $q \in Q^I$, we take $V_k$ to be the set of values $q$ takes on the fiber $\mu^{-1}(k)$. Splitting each fiber $\mu^{-1}(k)$ according to the value of $q$ yields a smaller fiber $\{i \in \mu^{-1}(k) : q_i = v\}$ for each pair $(k, v) \in K(V)$.
+
+\begin{example}\label{ex:refine}
+Let $I = \{1, \dots, 6\}$, let $\mu \colon I \to K_4$ send $1 \mapsto 1$, $\{2, 3, 4\} \mapsto 2$, $5 \mapsto 3$, $6 \mapsto 4$, and let $q = 002013$. Then $V = (\{0\}, \{0, 2\}, \{1\}, \{3\})$ and $|K(V)| = 5$, with
 \[
 K(V) = \{(1, 0),\, (2, 0),\, (2, 2),\, (3, 1),\, (4, 3)\}.
 \]
-In this ordering, $\pi_V^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_2 y_3 y_4$, $\rho_V = 00213$, and $\mu_q(i) \colonequals (\mu(i), q_i)$ satisfies $\mu_q^*(\pi_V^*(y)) = \mu^*(y)$ and $\mu_q^*(\rho_V) = q$.
+Listing the coordinates of $K(V)$ in this order, $\pi_V^*(y_1 y_2 y_3 y_4) = y_1 y_2 y_2 y_3 y_4$ and $\rho_V = 00213$. Here $\pi_V^*$ sends cells of $Q^{K_4}$ to $Q^{K(V)}$, and the pullback $\mu_q^*$ for $\mu_q(i) \colonequals (\mu(i), q_i)$ sends cells of $Q^{K(V)}$ to $Q^I$, taking each $\pi_V^*(y)$ to $\mu^*(y)$ and $\rho_V = 00213$ to $q = 002013$. Figure~\ref{fig:refine} shows this example.
+\end{example}
 
-Let $P = (X, O)$ be a position on $Q^{K_4}$ with O to move and no winning cell for O, and let $V = (V_1, \dots, V_4)$ be a quadruple of non-empty subsets of $Q$ such that either $|V_k| > 1$ for some $k$, or all $V_k$ are singletons and $\rho_V \notin X \cup O$. Then $\rho_V$ is empty in $(\pi_V^* X, \pi_V^* O)$ and $\pi_V^* O \cup \{\rho_V\}$ contains no line: when $|V_k| > 1$ for some $k$, we have $\rho_V \notin T_{\pi_V} \supseteq \pi_V^* X \cup \pi_V^* O$ and by Lemma~\ref{lem:lines}(b) every line through $\rho_V$ meets $T_{\pi_V}$ in at most one cell; when all $V_k$ are singletons, $\pi_V$ is a bijection and O has no winning cell in $P$. We therefore define the position $P[V]$ on $Q^{K(V)}$ with X to move by
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small, set/.style={draw, fill=black!6}, elt/.style={->, black!45, shorten >=4pt, shorten <=4pt}]
+% Dots: a filled circle of color pull<v> marks an element sent to the symbol v.
+\newcommand{\symbols}[1]{% the set Q, centred at #1
+  \begin{scope}[shift={#1}]
+    \draw[set] (0,0) ellipse (1.6 and 0.5);
+    \foreach \s in {0,...,3} {
+      \fill[pull\s] (-1.05+0.7*\s,0.12) circle (2.5pt);
+      \node[font=\footnotesize] at (-1.05+0.7*\s,-0.17) {$\s$};
+    }
+    \node at (0,0.8) {$Q$};
+  \end{scope}}
+\newcommand{\fibres}[1]{% the set K_4, centred at x = #1
+  \draw[set] (#1,0) ellipse (0.55 and 1.9);
+  \foreach \k/\h in {1/1.25,2/0.25,3/-0.75,4/-1.25} {
+    \fill (#1,\h) circle (2pt);
+    \node[left, font=\footnotesize] at (#1,\h) {$\k$};
+  }
+  \node at (#1,-2.2) {$K_4$};}
+\newcommand{\indices}[1]{% the set I, centred at x = #1, colored by q
+  \draw[set] (#1,0) ellipse (0.55 and 1.9);
+  \foreach \i/\h/\v in {1/1.25/0,2/0.75/0,3/0.25/2,4/-0.25/0,5/-0.75/1,6/-1.25/3} {
+    \fill[pull\v] (#1,\h) circle (2.5pt);
+    \node[right, font=\footnotesize] at (#1,\h) {$\i$};
+  }
+  \node at (#1,-2.2) {$I$};}
+% Left: the initial map mu.
+\symbols{(1.6,3.6)}
+\fibres{0}
+\indices{3.2}
+\foreach \h/\g in {1.25/1.25,0.75/0.25,0.25/0.25,-0.25/0.25,-0.75/-0.75,-1.25/-1.25} \draw[elt] (3.2,\h) -- (0,\g);
+\draw[->, thick] (0,2) to[bend left=15] node[left] {$y$} (0.5,3.05);
+\draw[->, thick] (3.2,2) to[bend right=15] node[right] {$q$} (2.7,3.05);
+\draw[->, thick] (2.5,-2.2) -- node[below] {$\mu$} (0.7,-2.2);
+% Right: mu factored through K(V).
+\begin{scope}[shift={(6.2,0)}]
+  \symbols{(3.2,3.6)}
+  \fibres{0}
+  \draw[set] (3.2,0) ellipse (0.8 and 1.9);
+  \foreach \k/\v/\h in {1/0/1.25,2/0/0.5,2/2/0,3/1/-0.75,4/3/-1.25} {
+    \fill[pull\v] (3.2,\h) circle (2.5pt);
+    \node[above, font=\scriptsize, inner sep=2.5pt] at (3.2,\h) {$(\k,\v)$};
+  }
+  \node at (3.2,-2.2) {$K(V)$};
+  \indices{6.4}
+  \foreach \h/\g in {1.25/1.25,0.75/0.5,0.25/0,-0.25/0.5,-0.75/-0.75,-1.25/-1.25} \draw[elt] (6.4,\h) -- (3.2,\g);
+  \foreach \h/\g in {1.25/1.25,0.5/0.25,0/0.25,-0.75/-0.75,-1.25/-1.25} \draw[elt] (3.2,\h) -- (0,\g);
+  \draw[->, thick] (0,2) to[bend left=15] node[above left] {$y$} (1.55,3.4);
+  \draw[->, thick] (3.2,2) -- node[right] {$\rho_V$} (3.2,3);
+  \draw[->, thick] (6.4,2) to[bend right=15] node[above right] {$q$} (4.85,3.4);
+  \draw[->, thick] (5.9,-2.2) -- node[below] {$\mu_q$} (3.9,-2.2);
+  \draw[->, thick] (2.5,-2.2) -- node[below] {$\pi_V$} (0.5,-2.2);
+  \draw[->, thick] (6.4,-2.5) to[bend left=18] node[below] {$\mu$} (0,-2.5);
+\end{scope}
+\end{tikzpicture}
+\caption{Fiber refinement for $q = 002013$, with dots colored by their value in $Q$. Left: $q \notin T_\mu$ because $q$ takes both $0$ and $2$ on the fiber $\mu^{-1}(2) = \{2, 3, 4\}$. Right: splitting $2 \in K_4$ into $(2, 0)$ and $(2, 2)$ factors $\mu = \pi_V \circ \mu_q$ through $K(V)$ so that $q = \mu_q^*(\rho_V)$.}
+\label{fig:refine}
+\end{figure}
+
+Let $P = (X, O)$ be a position on $Q^{K_4}$ with O to move and no winning cell for O, and let $V = (V_1, \dots, V_4)$ be a quadruple of non-empty subsets of $Q$ such that $\rho_V \notin \pi_V^* X \cup \pi_V^* O$. We claim that $\pi_V^* O \cup \{\rho_V\}$ does not contain a line. Indeed, if $|V_k| > 1$ for some $k$, then $\rho_V$ is not constant on $\pi_V^{-1}(k)$, so $\rho_V \notin T_{\pi_V}$. By Lemma~\ref{lem:lines}(b), every line through $\rho_V$ meets $T_{\pi_V}$ in at most one cell and hence cannot be contained in $\pi_V^* O \cup \{\rho_V\}$. If instead all $V_k$ are singletons, then $\pi_V \colon K(V) \to K_4$ is a bijection, so $\pi_V^*$ is a bijection with image $T_{\pi_V} = Q^{K(V)}$. Since $\rho_V \notin \pi_V^* X \cup \pi_V^* O$, the unique cell $c \in Q^{K_4}$ with $\pi_V^*(c) = \rho_V$ is empty in $P$. By Lemma~\ref{lem:lines}(b), every line $L \subseteq \pi_V^* O \cup \{\rho_V\} \subseteq T_{\pi_V}$ has the form $L = \pi_V^*(L')$ for a line $L'$ of $Q^{K_4}$. By injectivity of $\pi_V^*$, we have $L' \subseteq O \cup \{c\}$, contradicting that O has no winning cell in $P$. We therefore define the position $P[V]$ on $Q^{K(V)}$ with X to move by
 \[
 P[V] \colonequals \big(\pi_V^* X,\, \pi_V^* O \cup \{\rho_V\}\big).
 \]
-We call $V$ \emph{isolated} if $\rho_V$ is isolated from $T_{\pi_V}$ in $Q^{K(V)}$.
+We call $V$ \emph{isolated} if $\rho_V$ is isolated from $T_{\pi_V}$ in $Q^{K(V)}$. Figure~\ref{fig:boards} shows the three boards $Q^K$, $Q^{K(V)}$, and $Q^I$ in a smaller example, with a single fiber in place of four.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round, >=stealth, font=\footnotesize]
+% Blue: the image of Q^K. Orange: rho_V and q. Grey: the other cells of Q^{K(V)} and their images.
+% Left: Q^K = Q^1.
+\begin{scope}[shift={(0,3.35)}]
+  \foreach \a in {0,...,3} {
+    \draw[fill=pull0!75!white] (0.65*\a,0) rectangle +(0.65,0.65);
+    \node at (0.65*\a+0.325,0.325) {$\a$};
+  }
+  \node[font=\normalsize] at (1.3,1.1) {$Q^K$};
+\end{scope}
+\draw[->, thick] (2.85,3.675) -- node[above, font=\normalsize] {$\pi_V^*$} (3.95,3.675);
+% Middle: Q^{K(V)} = Q^2.
+\begin{scope}[shift={(4.4,2.375)}]
+  \foreach \a in {0,...,3} \foreach \b in {0,...,3} {
+    \draw[fill=black!10] (0.65*\a,0.65*\b) rectangle +(0.65,0.65);
+    \ifnum\a=\b \draw[fill=pull0!75!white] (0.65*\a,0.65*\b) rectangle +(0.65,0.65); \fi
+  }
+  \draw[fill=pull1!85!white] (0,0.65) rectangle +(0.65,0.65);
+  \foreach \a in {0,...,3} \foreach \b in {0,...,3} \node at (0.65*\a+0.325,0.65*\b+0.325) {$\a\b$};
+  \node[font=\normalsize] at (1.3,3.05) {$Q^{K(V)}$};
+\end{scope}
+\draw[->, thick] (7.25,3.675) -- node[above, font=\normalsize] {$\mu_q^*$} (8.35,3.675);
+% Right: Q^I = Q^3, drawn as the slices x_3 = 0, 1, 2, 3.
+\begin{scope}[shift={(8.7,0)}]
+  \foreach \c in {0,...,3} {
+    \begin{scope}[shift={(0,1.9*\c)}, x={(0.85cm,0cm)}, y={(0.4cm,0.4cm)}]
+      \foreach \a in {0,...,3} {
+        \fill[black!10] (\a,\a) -- ++(1,0) -- ++(0,1) -- ++(-1,0) -- cycle;
+        \ifnum\a=\c \fill[pull0!75!white] (\a,\a) -- ++(1,0) -- ++(0,1) -- ++(-1,0) -- cycle; \fi
+      }
+      \ifnum\c=1 \fill[pull1!85!white] (0,0) -- ++(1,0) -- ++(0,1) -- ++(-1,0) -- cycle; \fi
+      \foreach \a in {0,...,3} \node[font=\scriptsize] at (\a+0.5,\a+0.5) {$\a\a\c$};
+      \foreach \t in {0,...,4} \draw (\t,0) -- (\t,4) (0,\t) -- (4,\t);
+      \node[right] at (4.3,2) {$x_3 = \c$};
+    \end{scope}
+  }
+  \begin{scope}[x={(0.85cm,0cm)}, y={(0.4cm,0.4cm)}]
+    \draw[->] (0,-0.5) -- (1.2,-0.5) node[right] {$x_1$};
+    \draw[->] (-0.3,0) -- (-0.3,1.6) node[above] {$x_2$};
+  \end{scope}
+  \node[font=\normalsize] at (2.5,7.65) {$Q^I$};
+\end{scope}
+\end{tikzpicture}
+\caption{The boards $Q^K$, $Q^{K(V)}$, and $Q^I$ for $K = \{1\}$, $I = \{1, 2, 3\}$, and $q = 001$, with $K(V) = \{(1, 0), (1, 1)\}$, $\pi_V^*(y_1) = y_1 y_1$, and $\mu_q^*(y_1 y_2) = y_1 y_1 y_2$. Blue: the cells of $Q^K$ and their images, forming $T_{\pi_V}$ in $Q^{K(V)}$ and $T_\mu$ in $Q^I$. Orange: $\rho_V = 01$ and its image $q$. The labeled cells of $Q^I$ form $T_{\mu_q}$, which contains both $T_\mu$ and $q$.}
+\label{fig:boards}
+\end{figure}
 
 \begin{lemma}\label{lem:compress}
 Let $P = (X, O)$ be a position on $Q^{K_4}$ with O to move and no winning cell for O, let $\mu \colon I \to K_4$ be a surjection, and let $q \in Q^I \setminus (\mu^* X \cup \mu^* O)$. Define $V = (V_1, \dots, V_4)$ by $V_k \colonequals \{q_i : \mu(i) = k\}$. Then $\mu_q \colon I \to K(V)$ given by $\mu_q(i) \colonequals (\mu(i), q_i)$ is surjective and
@@ -287,9 +440,15 @@ Moreover, if $V$ is isolated, then $q$ is isolated from $T_\mu$.
 \end{lemma}
 
 \begin{proof}
-By definition of $V_k$, every $(k, v) \in K(V)$ equals $(\mu(i), q_i)$ for some $i \in I$, so $\mu_q$ is surjective. Since $\pi_V \circ \mu_q = \mu$ and $\rho_V \circ \mu_q = q$, we obtain $(\mu^* X, \mu^* O \cup \{q\}) = \mu_q^*(P[V])$.
+By definition of $V_k$, every $(k, v) \in K(V)$ equals $(\mu(i), q_i)$ for some $i \in I$, so $\mu_q$ is surjective. For every $i \in I$, we have $(\pi_V \circ \mu_q)(i) = \mu(i)$ and $(\rho_V \circ \mu_q)(i) = q_i$. Hence $\mu^*(y) = y \circ \mu = (y \circ \pi_V) \circ \mu_q = \mu_q^*(\pi_V^*(y))$ for every $y \in Q^{K_4}$, and $\mu_q^*(\rho_V) = q$. Applying $\mu_q^*$ componentwise to $P[V]$, we obtain
+\begin{align*}
+(\mu^* X,\, \mu^* O \cup \{q\})
+&= \big(\mu_q^*(\pi_V^* X),\, \mu_q^*(\pi_V^* O) \cup \{\mu_q^*(\rho_V)\}\big) \\
+&= \big(\mu_q^*(\pi_V^* X),\, \mu_q^*(\pi_V^* O \cup \{\rho_V\})\big) \\
+&= \mu_q^*(P[V]).
+\end{align*}
 
-If $V$ is isolated, then $\rho_V \notin T_{\pi_V}$; since $\mu_q^*$ is injective and $\mu_q^*(T_{\pi_V}) = T_\mu$, we get $q = \mu_q^*(\rho_V) \notin T_\mu$. If a line $L$ of $Q^I$ contained $q$ and some $z \in T_\mu$, then $L$ would contain two distinct cells of $T_{\mu_q} \supseteq T_\mu \cup \{q\}$. By Lemma~\ref{lem:lines}(b), $L = \mu_q^*(L')$ for a line $L'$ of $Q^{K(V)}$ containing $\rho_V$ and meeting $T_{\pi_V}$, contradicting the isolation of $V$.
+If $V$ is isolated, then $\rho_V \notin T_{\pi_V}$. Since $\mu_q^*$ is injective and $\mu_q^*(T_{\pi_V}) = T_\mu$, we get $q = \mu_q^*(\rho_V) \notin T_\mu$. If a line $L$ of $Q^I$ contained $q$ and some $z \in T_\mu$, then $L$ would contain two distinct cells of $T_{\mu_q} \supseteq T_\mu \cup \{q\}$. By Lemma~\ref{lem:lines}(b), $L = \mu_q^*(L')$ for a line $L'$ of $Q^{K(V)}$ containing $\rho_V$ and meeting $T_{\pi_V}$, contradicting the isolation of $V$.
 \end{proof}
 
 \begin{definition}[Twins and pattern ordering]\label{def:twins}
@@ -304,52 +463,90 @@ We write $V' \le V$ if, for every twin class $C$ and every $v \in Q$:
 \end{itemize}
 \end{definition}
 
-For example, if $C = \{1, 2\}$ is a twin class and $V = (\{0, 1\}, \{0, 2\}, \{1\}, \{3\})$, then moving all indices in $C$ with $q_i = 0$ into fibre~$1$ yields $V' = (\{0, 1\}, \{2\}, \{1\}, \{3\}) \le V$, lowering $|K(V)|$ from $6$ to $5$ without moving any stone of $P$.
+\begin{example}\label{ex:twins}
+We return to Example~\ref{ex:refine}, where $I = \{1, \dots, 6\}$, $\mu$ sends $1 \mapsto 1$, $\{2, 3, 4\} \mapsto 2$, $5 \mapsto 3$, $6 \mapsto 4$, and $q = 002013$, giving $V = (\{0\}, \{0, 2\}, \{1\}, \{3\})$ with $|K(V)| = 5$. Suppose $C = \{1, 2\}$ is a twin class with respect to $P$, as for $P = (\{0000, 0003\}, \{0013\})$. Reassigning all indices $i \in \mu^{-1}(C)$ with $q_i = 0$ to fiber~$1$ yields a new surjection $\mu'$ sending $\{1, 2, 4\} \mapsto 1$, $3 \mapsto 2$, $5 \mapsto 3$, $6 \mapsto 4$. This gives $V' = (\{0\}, \{2\}, \{1\}, \{3\}) \le V$, lowering $|K(V)|$ from $5$ to $4$ without moving any stone of $P$. Figure~\ref{fig:twins} shows this reduction.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+% \fiber{k}{left edge}{width}{index/position/value of q, ...}{values of the three stones on the fiber}
+\newcommand{\fiber}[5]{
+  \draw[fill=black!6, rounded corners=3pt] (#2,0) rectangle +(#3,0.9);
+  \node at (#2+#3/2,1.2) {$#1$};
+  \foreach \i/\p/\v in {#4} {
+    \fill[pull\v] (\p,0.6) circle (3pt);
+    \node[font=\footnotesize] at (\p,0.25) {$\i$};
+  }
+  \foreach \s [count=\n] in {#5} \node at (#2+#3/2,0.05-0.42*\n) {$\s$};}
+\newcommand{\twinclass}{
+  \draw (0.4,-1.5) -- (0.4,-1.62) -- (3,-1.62) -- (3,-1.5);
+  \node[below] at (1.7,-1.62) {twins};
+  \foreach \w [count=\n] in {X,X,O} \node at (-0.4,0.05-0.42*\n) {\w};}
+% Left: the fibers of mu.
+\twinclass
+\fiber{1}{0}{1.6}{1/0.8/0}{0,0,0}
+\fiber{2}{1.8}{1.6}{2/2.1/0,3/2.6/2,4/3.1/0}{0,0,0}
+\fiber{3}{3.6}{0.6}{5/3.9/1}{0,0,1}
+\fiber{4}{4.4}{0.6}{6/4.7/3}{0,3,3}
+\draw[->, thick] (5.4,0.45) -- (6.6,0.45);
+% Right: the fibers of mu'.
+\begin{scope}[shift={(7.4,0)}]
+  \twinclass
+  \fiber{1}{0}{1.6}{1/0.3/0,2/0.8/0,4/1.3/0}{0,0,0}
+  \fiber{2}{1.8}{1.6}{3/2.6/2}{0,0,0}
+  \fiber{3}{3.6}{0.6}{5/3.9/1}{0,0,1}
+  \fiber{4}{4.4}{0.6}{6/4.7/3}{0,3,3}
+\end{scope}
+\end{tikzpicture}
+\caption{Twin reduction for $q = 002013$ and $P = (\{0000, 0003\}, \{0013\})$. Each box is a fiber, containing its indices $i \in I$ colored by $q_i$. Each row below is a stone of $P$, showing its value on each fiber. Fibers $1$ and $2$ are twins because every stone takes the same value on both. Moving $2$ and $4$ from fiber $2$ to fiber $1$ therefore changes no stone, and makes $q$ constant on every fiber.}
+\label{fig:twins}
+\end{figure}
 
 \begin{lemma}\label{lem:twins}
 Under the hypotheses of Lemma~\ref{lem:compress}, if $V' = (V'_1, \dots, V'_4)$ is a quadruple of non-empty subsets of $Q$ satisfying $V' \le V$, then there exists a surjection $\mu' \colon I \to K_4$ such that $\mu'^* x = \mu^* x$ for all $x \in X \cup O$ and $\{q_i : \mu'(i) = k\} = V'_k$ for all $k \in K_4$.
 \end{lemma}
 
 \begin{proof}
-For each twin class $C \subseteq K_4$ and $v \in Q$, let $I_{C, v} \colonequals \{i \in I : \mu(i) \in C \text{ and } q_i = v\}$. Since $\mu$ is surjective and $V' \le V$, we have $|I_{C, v}| \ge \mult_C(V, v) \ge \mult_C(V', v)$, and $I_{C, v} = \emptyset$ if and only if $\mult_C(V', v) = 0$. Whenever $\mult_C(V', v) > 0$, choose a surjection from $I_{C, v}$ onto $\{k \in C : v \in V'_k\}$; combining these maps gives $\mu' \colon I \to K_4$. Because every $V'_k$ is non-empty, $\mu'$ is surjective and satisfies $\{q_i : \mu'(i) = k\} = V'_k$ for all $k \in K_4$. Since $\mu'$ only reassigns indices within each twin class $C$, every $x \in X \cup O$ satisfies $\mu'^* x = \mu^* x$.
+For each twin class $C \subseteq K_4$ and $v \in Q$, let $I_{C, v} \colonequals \{i \in I : \mu(i) \in C \text{ and } q_i = v\}$. By definition of $V_k$, each $k \in C$ with $v \in V_k$ contributes at least one element to $I_{C, v}$, so $|I_{C, v}| \ge \mult_C(V, v) \ge \mult_C(V', v)$, and $I_{C, v} = \emptyset$ if and only if $\mult_C(V', v) = 0$. For each pair $(C, v)$ with $\mult_C(V', v) > 0$, choose a surjection $f_{C, v} \colon I_{C, v} \to \{k \in C : v \in V'_k\}$. Since the non-empty sets $I_{C, v}$ partition $I$, defining $\mu'(i) \colonequals f_{C, v}(i)$ for $i \in I_{C, v}$ yields a map $\mu' \colon I \to K_4$. Fix $k \in K_4$ and let $C$ be its twin class. By construction, any $i \in I$ with $\mu'(i) = k$ and $q_i = v$ lies in $I_{C, v}$ and satisfies $v \in V'_k$; conversely, if $v \in V'_k$, then $\mult_C(V', v) > 0$ and surjectivity of $f_{C, v}$ yields some $i \in I_{C, v}$ with $\mu'(i) = k$ and $q_i = v$. Thus $\{q_i : \mu'(i) = k\} = V'_k$. Because every $V'_k$ is non-empty, each fiber $(\mu')^{-1}(k)$ is non-empty, so $\mu'$ is surjective. Finally, since $\mu'$ only reassigns indices within each twin class $C$, every $x \in X \cup O$ satisfies $\mu'^* x = \mu^* x$.
 \end{proof}
 
-We now combine Lemmas~\ref{lem:compress} and~\ref{lem:twins} with Theorem~\ref{thm:lifting}. In Section~\ref{sec:computation}, $S \subseteq K_4$ records fibres known to be singletons and $E$ collects exceptional replies requiring one further move from X.
+We now combine Lemmas~\ref{lem:compress} and~\ref{lem:twins} with Theorem~\ref{thm:lifting}. In the proposition below, $S \subseteq K_4$ and $E$ are auxiliary parameters that will be used in Section~\ref{sec:computation} to record fibers known to be singletons and exceptional replies requiring one further move from X.
 
 \begin{proposition}\label{prop:compress}
 Let $P = (X, O)$ be a position on $Q^{K_4}$ with O to move and no winning cell for O, let $E \subseteq Q^{K_4} \setminus (X \cup O)$, and let $S \subseteq K_4$. Suppose that:
 \begin{enumerate}
     \item[(i)] $P$, with X to move instead, lies in $\mathcal{W}$;
-    \item[(ii)] for every quadruple $V = (V_1, \dots, V_4)$ of non-empty subsets of $Q$ with $|V_k| = 1$ for all $k \in S$, except those where all $V_k$ are singletons and $\rho_V \in X \cup O$, there exists a quadruple $V' \le V$ of non-empty subsets of $Q$ such that at least one of the following holds:
+    \item[(ii)] for every quadruple $V = (V_1, \dots, V_4)$ of non-empty subsets of $Q$ with $|V_k| = 1$ for all $k \in S$ and $\rho_V \notin \pi_V^* X \cup \pi_V^* O$, there exists a quadruple $V' \le V$ of non-empty subsets of $Q$ such that at least one of the following holds:
     \begin{itemize}
         \item $V'$ is isolated;
         \item $P[V'] \in \mathcal{W}$;
-        \item all $V'_k$ are singletons and $\rho_{V'} \in E$.
+        \item $\rho_{V'} \in \pi_{V'}^* E$.
     \end{itemize}
 \end{enumerate}
-Let $\mu \colon I \to K_4$ be a surjection with $|\mu^{-1}(k)| = 1$ for all $k \in S$, and let O be to move on $Q^I$ from $(\mu^* X, \mu^* O)$. Then after any legal reply $q \in Q^I$ of O, either X has a winning strategy (with move count bounded in terms of $P$ and the winning trees in~(i)--(ii)), or there exist $e \in E$ and a surjection $\mu' \colon I \to K_4$ such that $q = \mu'^*(e)$ and $\mu'^* x = \mu^* x$ for all $x \in X \cup O$.
+Let $\mu \colon I \to K_4$ be a surjection with $|\mu^{-1}(k)| = 1$ for all $k \in S$, and consider the position $(\mu^* X, \mu^* O)$ on $Q^I$ with O to move. After any legal reply $q \in Q^I$ of O, either X has a winning strategy, or there exist $e \in E$ and a surjection $\mu' \colon I \to K_4$ such that $q = \mu'^*(e)$ and $\mu'^* x = \mu^* x$ for all $x \in X \cup O$. In the first case, the number of moves X needs to win is bounded by a finite constant depending only on $P$.
 \end{proposition}
 
 \begin{proof}
-Define $V$ from $\mu$ and $q$ as in Lemma~\ref{lem:compress}. Since $|\mu^{-1}(k)| = 1$ for all $k \in S$, we have $|V_k| = 1$ for $k \in S$, and since $q$ is empty, we cannot have all $V_k$ singletons with $\rho_V \in X \cup O$. Hypothesis~(ii) supplies $V' \le V$, and Lemma~\ref{lem:twins} gives a surjection $\mu' \colon I \to K_4$ with $\mu'^* x = \mu^* x$ for all $x \in X \cup O$ and $\{q_i : \mu'(i) = k\} = V'_k$ for all $k \in K_4$. In particular, $P[V']$ is well-defined.
+Define $V$ and $\mu_q \colon I \to K(V)$ from $\mu$ and $q$ as in Lemma~\ref{lem:compress}. Since $|\mu^{-1}(k)| = 1$ for all $k \in S$, we have $|V_k| = 1$ for all $k \in S$. Moreover, if $\rho_V = \pi_V^*(x)$ for some $x \in X \cup O$, then applying $\mu_q^*$ would give $q = \mu_q^*(\rho_V) = \mu_q^*(\pi_V^*(x)) = \mu^*(x)$, contradicting that $q$ is empty in $(\mu^* X, \mu^* O)$. Hence $\rho_V \notin \pi_V^* X \cup \pi_V^* O$. Hypothesis~(ii) therefore supplies $V' \le V$, and Lemma~\ref{lem:twins} gives a surjection $\mu' \colon I \to K_4$ with $\mu'^* x = \mu^* x$ for all $x \in X \cup O$ and $\{q_i : \mu'(i) = k\} = V'_k$ for all $k \in K_4$. In particular, $P[V']$ is well-defined.
 
 Inspecting the three cases in~(ii):
 \begin{itemize}
     \item If $V'$ is isolated, Lemma~\ref{lem:compress} implies $q$ is isolated from $T_{\mu'}$, and Theorem~\ref{thm:lifting} applied to~(i) and $\mu'$ gives X a winning strategy from $(\mu'^* X, \mu'^* O \cup \{q\}) = (\mu^* X, \mu^* O \cup \{q\})$.
     \item If $P[V'] \in \mathcal{W}$, Lemma~\ref{lem:compress} gives $(\mu^* X, \mu^* O \cup \{q\}) = (\mu'_q)^*(P[V'])$, and Theorem~\ref{thm:lifting} applied to $P[V']$ and $\mu'_q$ gives X a winning strategy.
-    \item Otherwise, all $V'_k$ are singletons and $e \colonequals \rho_{V'} \in E$, whence $q = \mu'^*(e)$. \qedhere
+    \item Otherwise, $\rho_{V'} = \pi_{V'}^*(e)$ for some $e \in E$, in which case $q = (\mu'_q)^*(\rho_{V'}) = (\mu'_q)^*(\pi_{V'}^*(e)) = \mu'^*(e)$. \qedhere
 \end{itemize}
 \end{proof}
 
-\section{The Strategy and the Computation}\label{sec:computation}
+\section{The Strategy and Computation}\label{sec:computation}
 
 \subsection{The Opening Strategy and Proof of Theorem~\ref{thm:main}}
 
 Let $I$ be any index set (finite or infinite) with $|I| \ge 4$. Player X opens at $0^I$, and O replies at some $p_1 \in Q^I \setminus \{0^I\}$.
 
-Since $p_1$ takes at most four values and $|I| \ge 4$, we can partition $I$ into four non-empty fibres on each of which $p_1$ is constant: start with the non-empty level sets $I_a \colonequals \{i \in I : (p_1)_i = a\}$ ($a \in Q$) and repeatedly peel off singleton fibres from sets of size at least $2$ until four fibres remain. This defines a surjection $\mu \colon I \to K_4$ and a word $\hat{p}_1 \in Q^{K_4} \setminus \{0000\}$ with $p_1 = \mu^*(\hat{p}_1)$ such that, for each symbol $a$ appearing in $p_1$, at most one fibre where $p_1 = a$ has cardinality greater than $1$.
+Since $p_1$ takes at most four values and $|I| \ge 4$, the non-empty level sets $I_a \colonequals \{i \in I : (p_1)_i = a\}$, $a \in Q$, partition $I$ into $m \le 4$ parts. To refine this into a partition of $I$ into four non-empty parts, we repeat the following $4 - m$ times: choose a part of size at least $2$, which exists because $|I| \ge 4$; remove one element $i$ from it; and add $\{i\}$ as a new singleton part. Labelling the four resulting parts by $K_4$ defines a surjection $\mu \colon I \to K_4$ and a word $\hat{p}_1 \in Q^{K_4} \setminus \{0000\}$ with $p_1 = \mu^*(\hat{p}_1)$. Because each symbol $a \in Q$ starts with at most one level set $I_a$ and every new part created during the refinement is a singleton, for each $a \in Q$, at most one $k \in K_4$ with $\hat{p}_{1,k} = a$ has $\vert{}\mu^{-1}(k)\vert{} > 1$.
 
-Permuting the four fibres and globally swapping $1 \leftrightarrow 2$ in all coordinates are automorphisms of the line hypergraph fixing $0^I$ (since $1 \leftrightarrow 2$ commutes with $a \mapsto \bar{a}$). Up to these symmetries, the $34$ non-zero multisets of size $4$ from $Q$ fall into $21$ orbits ($8$ fixed by $1 \leftrightarrow 2$ and $13$ non-trivial pairs), represented by the words $\hat{p}_1$ in Table~\ref{tab:opening}.
+Permuting the four fibers and globally swapping $1 \leftrightarrow 2$ in all coordinates are automorphisms of the line hypergraph fixing $0^I$, since $1 \leftrightarrow 2$ commutes with $a \mapsto \bar{a}$. Up to these symmetries, the $34$ non-zero multisets of size $4$ from $Q$ fall into $21$ orbits, with $8$ fixed by $1 \leftrightarrow 2$ and $13$ non-trivial pairs, represented by the words $\hat{p}_1$ in Table~\ref{tab:opening}.
 
 \begin{table}[ht]
 \centering
@@ -385,26 +582,36 @@ $3333$ & $0003$ & $0001 \to 0030$,\; $0002 \to 0030$ \\
 \label{tab:opening}
 \end{table}
 
-Because fibres carrying the same symbol $a$ in $p_1$ are interchangeable before X's second move, we label them so that for each $a$ occurring in $\hat{p}_1$, the single fibre permitted to have cardinality greater than $1$ is the first $k \in K_4$ with $\hat{p}_{1,k} = a$ and $\hat{x}_{2,k} = 0$ (or the first $k$ with $\hat{p}_{1,k} = a$, if none has $\hat{x}_{2,k} = 0$). Let $S \subseteq K_4$ be the remaining coordinates, which necessarily satisfy $|\mu^{-1}(k)| = 1$. For instance, in the first row ($\hat{p}_1 = 0001$, $\hat{x}_2 = 3000$), fibres $2$ and $4$ may have size greater than $1$, while $S = \{1, 3\}$.
+For each representative $\hat{p}_1$ in Table~\ref{tab:opening}, let $\hat{x}_2 \in Q^{K_4}$ be X's second move, and for each exceptional reply $e$ in that row, let $\hat{x}_3 \in Q^{K_4}$ be X's third move.
 
-Player X plays $x_2 \colonequals \mu^*(\hat{x}_2)$ from Table~\ref{tab:opening}. If O's second reply takes the form $\mu'^*(e)$ for an exceptional cell $e$ in that row (with $\mu'$ from Proposition~\ref{prop:compress}), X plays $\mu'^*(\hat{x}_3)$.
+Since fibers sharing the same value $a$ are interchangeable before X plays $\hat{x}_2$, we may permute their labels in $K_4$ so that any fiber of size greater than~$1$ is assigned to a single designated coordinate: the first $k \in K_4$ with $\hat{p}_{1,k} = a$ and $\hat{x}_{2,k} = 0$, or simply the first $k \in K_4$ with $\hat{p}_{1,k} = a$ if no such coordinate exists. The remaining coordinates form a set $S \subseteq K_4$ whose fibers are guaranteed to be singletons, with $|\mu^{-1}(k)| = 1$.
+
+\begin{example}\label{ex:singletons}
+Consider the first row of Table~\ref{tab:opening} ($\hat{p}_1 = 0001$, $\hat{x}_2 = 3000$). For $a = 0$, the coordinates with $\hat{p}_{1,k} = 0$ are $1, 2, 3$, and the first among them with $\hat{x}_{2,k} = 0$ is $k = 2$; for $a = 1$, the only coordinate with $\hat{p}_{1,k} = 1$ is $k = 4$. Thus fibers $2$ and $4$ may have size greater than~$1$, while the remaining coordinates $S = \{1, 3\}$ are guaranteed to be singletons.
+\end{example}
+
+Player X plays $x_2 \colonequals \mu^*(\hat{x}_2)$ from Table~\ref{tab:opening}. If O's second reply takes the form $\mu'^*(e)$ for an exceptional cell $e$ in that row, with $\mu'$ from Proposition~\ref{prop:compress}, X plays $\mu'^*(\hat{x}_3)$.
 
 \begin{proposition}[Computer-assisted]\label{prop:comp}
-For each of the $21$ rows of Table~\ref{tab:opening}, the position $(\{0000, \hat{x}_2\}, \{\hat{p}_1\})$ satisfies the hypotheses of Proposition~\ref{prop:compress} with $S$ defined as above and $E$ the set of exceptional replies in that row. For each of the $47$ exceptional replies $e$ in Table~\ref{tab:opening}, the position $(\{0000, \hat{x}_2, \hat{x}_3\}, \{\hat{p}_1, e\})$ satisfies the hypotheses of Proposition~\ref{prop:compress} with $S = E = \emptyset$.
+The hypotheses of Proposition~\ref{prop:compress} hold in each of the following cases:
+\begin{enumerate}
+    \item[(a)] for each of the $21$ rows of Table~\ref{tab:opening}, the position $(\{0000, \hat{x}_2\},\allowbreak \{\hat{p}_1\})$, with $S$ defined as above and $E$ the set of exceptional replies in that row;
+    \item[(b)] for each of the $47$ exceptional replies $e$ in Table~\ref{tab:opening}, the position $(\{0000, \hat{x}_2, \hat{x}_3\},\allowbreak \{\hat{p}_1, e\})$, with $S = E = \emptyset$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $|I| \ge 4$ (in particular, $I = \{1, \dots, d\}$ for any $d \ge 4$). In every position of Proposition~\ref{prop:comp}, O has at most two stones and hence no winning cell. After X plays $0^I$, O replies with $p_1 = \mu^*(\hat{p}_1)$, and X plays $\mu^*(\hat{x}_2)$, Proposition~\ref{prop:compress} and the first half of Proposition~\ref{prop:comp} show that for every legal second reply of O, either X immediately obtains a winning strategy or the position is the $\mu'$-image of $(\{0000, \hat{x}_2\}, \{\hat{p}_1, e\})$ for one of the $47$ exceptional replies $e$. In the latter case, X plays $\mu'^*(\hat{x}_3)$, and Proposition~\ref{prop:compress} with the second half of Proposition~\ref{prop:comp} ($S = E = \emptyset$) gives X a winning strategy after every third reply of O. The $25$-move bound is the maximum number of X moves across all winning trees in the verified certificate, including the opening and final winning moves.
+Let $|I| \ge 4$ (in particular, $I = \{1, \dots, d\}$ for any $d \ge 4$). In every position of Proposition~\ref{prop:comp}, O has at most two stones and hence no winning cell. After X plays $0^I$, O replies with $p_1 = \mu^*(\hat{p}_1)$, and X plays $\mu^*(\hat{x}_2)$, Proposition~\ref{prop:compress} and the first half of Proposition~\ref{prop:comp} show that for every legal second reply of O, either X immediately obtains a winning strategy, or the position is the image of $(\{0000, \hat{x}_2\}, \{\hat{p}_1, e\})$ under $\mu'$ for one of the $47$ exceptional replies $e$. In the latter case, X plays $\mu'^*(\hat{x}_3)$, and Proposition~\ref{prop:compress} with the second half of Proposition~\ref{prop:comp} ($S = E = \emptyset$) gives X a winning strategy after every third reply of O. The $25$-move bound is the maximum number of X moves across all winning trees in the verified certificate, including the opening and final winning moves.
 \end{proof}
 
 \subsection{Size of the Computation and Critical-Cell Pruning}
 
-Proposition~\ref{prop:comp} involves $21 + 47 = 68$ positions $P$, each with $(2^4 - 1)^4 = 50\,625$ quadruples $V$ of non-empty subsets of $Q$. By the isolation criterion after Definition~\ref{def:isolated}, every quadruple with $|V_k| \ge 3$ for some $k \in K_4$ is isolated, so every non-isolated quadruple satisfies $|K(V)| = \sum_{k=1}^4 |V_k| \le 8$. (The checking program does not rely on this shortcut and tests isolation directly for all $50\,625$ quadruples.) In total, $109\,649$ positions are certified to lie in $\mathcal{W}$.
+Proposition~\ref{prop:comp} involves $21 + 47 = 68$ positions $P$, each with $(2^4 - 1)^4 = 50\,625$ quadruples $V$ of non-empty subsets of $Q$. Since any quadruple with $\vert{}V_k\vert{} \ge 3$ for some $k$ is isolated, every non-isolated quadruple has dimension $\vert{}K(V)\vert{} = \sum_{k=1}^4 \vert{}V_k\vert{} \le 8$. In total, $109\,649$ positions are certified to lie in $\mathcal{W}$.
 
-Forced wins are found by depth-first search over X's threats, and membership in $\mathcal{W}$ by searching candidate moves $y$ with at most three non-forcing moves (excluding moves answering an O threat). In case~(b) of Definition~\ref{def:W}, testing all empty replies $z \in Q^K$ separately is costly in dimensions $6$ to $8$ (up to $4^8 = 65\,536$ cells). The following lemma restricts the search to the \emph{critical cells} that can disrupt X's reserve forced win.
+Forced wins are found by depth-first search over X's threats, and membership in $\mathcal{W}$ by searching candidate moves $y$ with at most three non-forcing moves, excluding moves answering an O threat. In case~(b) of Definition~\ref{def:W}, testing all empty replies $z \in Q^K$ separately is costly in dimensions $6$ to $8$ (up to $4^8 = 65\,536$ cells). The following lemma restricts the search to the \emph{critical cells} that can disrupt X's reserve forced win.
 
 \begin{lemma}\label{lem:crit}
-Let $P = (X, O)$ be a position on $Q^I$ with O to move. Suppose that if O passes, X has a forced win $\sigma = (x_1, o_1, \dots, x_{r-1}, o_{r-1}, x_r)$ with distinct final winning cells $c_1, c_2 \in Q^I$. Let $z \in Q^I$ be an empty cell not in $\{x_1, o_1, \dots, x_r, c_1, c_2\}$ that lies on no line containing two cells of $O \cup \{o_1, \dots, o_{r-1}\}$. Then $\sigma$ remains a forced win after O plays $z$.
+Let $P = (X, O)$ be a position on $Q^I$ with O to move. Suppose that if O passes, X has a forced win $\sigma = (x_1, o_1, \dots, x_{r-1}, o_{r-1}, x_r)$ with distinct final winning cells $c_1, c_2 \in Q^I$. Let $z \in Q^I$ be an empty cell not in $\{x_1, o_1, \dots, x_r, c_1, c_2\}$ that does not lie on a line containing two cells of $O \cup \{o_1, \dots, o_{r-1}\}$. Then $\sigma$ remains a forced win after O plays $z$.
 \end{lemma}
 
 \begin{proof}
@@ -413,38 +620,35 @@ Since $z \notin \{x_1, o_1, \dots, x_r, c_1, c_2\}$, all cells of $\sigma$ as we
 
 \subsection{Independent Verification}
 
-The C++ search program outputs a certificate of $5\,336\,825$ nodes witnessing membership in $\mathcal{W}$ for every required position. An independent Rust checker of roughly $230$ lines, sharing no code with the search program, verifies:
+The C++ search program outputs a certificate of $5\,336\,825$ nodes witnessing membership in $\mathcal{W}$ for every required position. An independent Rust checker verifies:
 \begin{enumerate}
     \item every forced win and move satisfies Definitions~\ref{def:forced} and~\ref{def:W}, checking case~(b) on every critical cell of Lemma~\ref{lem:crit};
-    \item optionally (in dimension $4$), case~(b) holds on all $256$ cells without invoking Lemma~\ref{lem:crit};
-    \item both condition~(i) (via a dedicated ``pass'' tree for each of the $68$ positions $P$) and condition~(ii) of Proposition~\ref{prop:compress} hold for all $50\,625$ quadruples $V$, and the symmetries of Table~\ref{tab:opening} cover all $255$ non-zero replies $\hat{p}_1$;
-    \item the maximum number of X moves across all lines of play (counting initial X stones, moves in the tree, and the final winning move) is at most $25$.
+    \item optionally, in dimension $4$, case~(b) holds on all $256$ cells without invoking Lemma~\ref{lem:crit};
+    \item condition~(i) of Proposition~\ref{prop:compress} holds for all $68$ positions, condition~(ii) holds for every quadruple $V$ to which it applies, and the symmetries of Table~\ref{tab:opening} cover all $255$ replies $\hat{p}_1$;
+    \item the maximum number of X moves across all lines of play is at most $25$.
 \end{enumerate}
 
-The Rust checker accepts the certificate, replaying $5\,078\,940$ forced wins in about one minute on a single core ($28\,329\,403$ in about two minutes with option~(2) enabled). As a sanity check, it rejected all $60$ single-symbol corrupted copies and a copy with one omitted reply. Finally, an independent Python referee played the extracted strategy directly from the rules on full boards of dimensions $4$ through $9$ against random, threat-seeking, and stubborn-certificate opponents; X won all $7\,200$ games, the longest in $15$ moves.
+The Rust checker accepts the certificate, replaying $5\,078\,940$ forced wins in about one minute on a single core. 
 
 \subsection{Formal Verification in Lean~4}
 
-Theorem~\ref{thm:main} has been formalized in Lean~4 (version 4.28.0, with no external libraries), both for $4^d$ ($d \ge 4$) and for $\{0, 1, 2, 3\}^I$ ($|I| \ge 4$), with the $25$-move bound, covering all arguments of Sections~\ref{sec:lines}--\ref{sec:computation} on which it depends.
-
-For Proposition~\ref{prop:comp}, a certificate checker written in Lean and proved sound within Lean runs on a re-encoded copy of the certificate, so neither the C++ search program nor the Rust checker needs to be trusted. Theorem~\ref{thm:lifting} depends only on Lean's standard axioms; the final theorem also relies on the Lean compiler, since the checker runs via \texttt{native\_decide} and certain $16$-bit word identities are discharged by \texttt{bv\_decide}. Corollary~\ref{cor:main} is not formalized because it invokes Patashnik's theorem and the draws for $d \le 2$. The formalization is in the directory \texttt{lean} of the accompanying files.
+Theorem~\ref{thm:main} has been formalized in Lean~4, both for $4^d$ ($d \ge 4$) and for $\{0, 1, 2, 3\}^I$ ($|I| \ge 4$), with the $25$-move bound, covering all arguments of Sections~\ref{sec:lines}--\ref{sec:computation}. For Proposition~\ref{prop:comp}, a certificate checker written in Lean and proved sound within Lean runs on a re-encoded copy of the certificate. All code is available at \url{https://github.com/keverage-guan/tictactoe/tree/main/width4}. 
 
 \section{Remarks and Open Questions}\label{sec:remarks}
 
 \begin{remark}[Dimension $3$]
-The fibre compression of Section~\ref{sec:computation} requires four fibres because O's first reply $p_1$ can use all four symbols of $Q$, so it does not apply to $4^3$, where we rely on Patashnik's theorem~\cite{Pat80}.
+The fiber compression of Section~\ref{sec:compression} requires four fibers, because O's first reply $p_1$ may contain all four symbols of $Q$. Hence, it does not apply to $4^3$, where we rely on Patashnik's theorem~\cite{Pat80}.
 \end{remark}
 
 \begin{remark}[Higher widths $n \ge 5$]
-Lemma~\ref{lem:lines} and Theorem~\ref{thm:lifting} extend to every width $n \ge 4$ with essentially the same proof: a line not in $T_\mu$ meets $T_\mu$ in at most one cell, so O needs at least $n - 2 \ge 2$ stones outside $T_\mu$ for such a line to create a winning cell. For odd $n$, Lemma~\ref{lem:lines} uses that distinct symbols $s \neq t$ cannot both equal $(n-1)/2$ (in part~(a), if $s = \bar{s}$, distinguish $A^+$ from $A^-$ using $y_i$ in place of $x_i$). Thus a single threat-based win on $n^{d_0}$ starting early enough for Section~\ref{sec:compression}-style compression would settle all $n^d$ with $d \ge d_0$ simultaneously, replacing the Hales--Jewett bound on $w(5)$ with an explicit one.
+Lemma~\ref{lem:lines} and Theorem~\ref{thm:lifting} extend to every width $n \ge 4$ with essentially the same proof; for odd $n$, the lemma uses that distinct symbols $s \neq t$ cannot both equal $(n-1)/2$. Thus, a finite opening strategy on $n^{d_0}$ whose replies reduce to threat-based wins via the compression method of Section~\ref{sec:compression} would settle all $n^d$ with $d \ge d_0$ simultaneously, replacing the Hales--Jewett bound on $w(5)$.
 \end{remark}
-
-\begin{question}[Computer-free proof for large $d$]
-Is there a human-readable, computer-free proof that X wins $4^d$ for all sufficiently large $d$ (or all $d \ge 4$)? A preliminary search shows that in an otherwise empty $4^3$, X to move has a threat-based win from any two collinear X stones with at least one on a space diagonal ($360$ of the $456$ collinear pairs). In high dimension, X has ample freedom to choose such a sub-board avoiding O's stones, which may bring a computer-free proof for large $d$ within reach.
+\begin{question}[Computer-free proof]
+Is there a computer-free proof that X wins $4^d$ for all sufficiently large $d$ (or all $d \ge 4$)? A preliminary search shows that in an otherwise empty $4^3$, X to move has a threat-based win from any two collinear X stones with at least one on a space diagonal. In high dimension, X has ample freedom to choose such a sub-board avoiding O's stones, which may bring a computer-free proof for large $d$ within reach.
 \end{question}
 
 \begin{question}[Win numbers for $n \ge 5$]
-What is $w(5)$, and is $5^4$ a first-player win (Beck~\cite[Section~3]{Beck08})? Can threat-based lifting yield an explicit upper bound on $w(5)$ substantially smaller than $\HJ(5, 2)$?
+What is $w(5)$, and is $5^4$ a first-player win (Beck~\cite[Section~3]{Beck08})? Can the lifting method of Section~\ref{sec:lifting} yield an explicit upper bound on $w(5)$ substantially smaller than $\HJ(5, 2)$?
 \end{question}
 
 \begin{question}[Row convexity]
@@ -452,7 +656,7 @@ Does the row-convexity hypothesis of Golomb and Hales~\cite{GH02}---that $n^d$ b
 \end{question}
 
 \begin{question}[Affine spaces over finite fields]
-Do threat-based lifting and fibre compression extend to tic-tac-toe on finite affine spaces $\AG(d, F)$~\cite{BGL26}, where lines have $|F|$ points and equality between the least and eventual winning dimensions is likewise open?
+Do lifting threat-based wins and fiber compression extend to tic-tac-toe on finite affine spaces $\AG(d, F)$~\cite{BGL26}, where lines have $|F|$ points and equality between the least and eventual winning dimensions is likewise open?
 \end{question}
 
 \section*{Use of AI Statement}

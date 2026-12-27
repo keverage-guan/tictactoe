@@ -34,5 +34,4 @@ Here neither `check.rs` nor `prove.cpp` has to be trusted, only Lean's kernel an
 - `certificate.txt.xz`: the winning trees.
 - `prove.cpp`, `positions.txt`, `generate.sh`: the search. `bash generate.sh 2` rebuilds the certificate.
 - `lean/`: the Lean formalization, with its own copy of the certificate.
-- `play.py`: plays the strategy on full boards. `python3 play.py certificate.txt 400 4 9 7`
-- `check_output.txt`, `check_full_output.txt`, `play_output.txt`: outputs of the runs quoted in the paper.
+- `check_output.txt`, `check_full_output.txt`: outputs of the runs quoted in the paper.
