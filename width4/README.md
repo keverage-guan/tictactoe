@@ -1,8 +1,6 @@
 # Tic-tac-toe of width four is a first-player win in every dimension at least three
 
-**Result.** X (the first player) wins 4^d for every d >= 4, in at most 25 moves of his own, whatever d is. With Patashnik's theorem for d = 3, X wins 4^d exactly when d >= 3.
-
-The proof is computer-assisted. The human part (Sections 2 to 4 of `paper.tex`) reduces all d >= 4 to finitely many positions in dimension at most 8. The computer part shows X wins each of them.
+**Result.** X (the first player) wins 4^d for every d >= 4, in at most 25 moves of their own, independent of d. With Patashnik's theorem for d = 3, X wins 4^d exactly when d >= 3.
 
 ## Check the proof
 
@@ -25,7 +23,7 @@ lake build                             # about 2 minutes
 lake env lean Audit.lean               # prints the axioms used
 ```
 
-Here neither `check.rs` nor `prove.cpp` has to be trusted, only Lean's kernel and compiler. The d = 3 case (Patashnik's theorem) and the draws for d <= 2 are not formalized. See `lean/README.md`.
+The d = 3 case (Patashnik's theorem) and the draws for d <= 2 are not formalized. See `lean/README.md`.
 
 ## Files
 

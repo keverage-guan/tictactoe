@@ -6,7 +6,7 @@
 theorem first_player_wins (d : Nat) (hd : 4 ≤ d) : XWins 25 ([] : List (Cell (Fin d))) []
 ```
 
-that is, the first player wins `4^d` for every `d ≥ 4` within 25 moves of his own. `xwins` is the
+that is, the first player wins `4^d` for every `d ≥ 4` within 25 moves of their own. `xwins` is the
 same for `{0,1,2,3}^I`, with `I` any type (finite or infinite) that has four distinct elements.
 
 To know what is proved, read `TicTacToe/Game.lean` (44 lines): cells, lines and `XWins`.
