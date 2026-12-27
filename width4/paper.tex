@@ -189,7 +189,7 @@ Let $I$ and $K$ be non-empty index sets, and let $\mu \colon I \to K$ be a surje
 \end{lemma}
 
 \begin{proof}
-(a) Suppose distinct cells $x = L(s)$ and $y = L(t)$ ($s \neq t$) lie on a line $L$. Its active set is $A^+ \cup A^- = \{i \in I : x_i \neq y_i\}$, which is non-empty. Fixing $i_0 \in A^+ \cup A^-$ and swapping $A^+$ with $A^-$ if necessary, we may assume $i_0 \in A^+$, which fixes $s = x_{i_0}$ and $t = y_{i_0}$. For every other $i \in A^+ \cup A^-$, we have $i \in A^+$ if $x_i = s$ and $i \in A^-$ if $x_i = \bar{s}$, which are mutually exclusive since $s \neq \bar{s}$. On each inactive coordinate $i$, $\gamma_i = x_i$. Hence $x$ and $y$ uniquely determine $L$.
+(a) Suppose distinct cells $x = L(s)$ and $y = L(t)$ ($s \neq t$) lie on a line $L$. Its active set is $A^+ \cup A^- = \{i \in I : x_i \neq y_i\}$, which is non-empty. Fixing $i_0 \in A^+ \cup A^-$ and exchanging $A^+$ with $A^-$ if necessary, we may assume $i_0 \in A^+$, which fixes $s = x_{i_0}$ and $t = y_{i_0}$. For every other $i \in A^+ \cup A^-$, we have $i \in A^+$ if $x_i = s$ and $i \in A^-$ if $x_i = \bar{s}$, which are mutually exclusive since $s \neq \bar{s}$. On each inactive coordinate $i$, $\gamma_i = x_i$. Hence $x$ and $y$ uniquely determine $L$.
 
 (b) Let $L$ be a line of $Q^I$ containing distinct cells $L(s), L(t) \in T_\mu$ ($s \neq t$). Fix any $i, j \in I$ with $\mu(i) = \mu(j)$. Since $L(s), L(t) \in T_\mu$, we have $L(s)_i = L(s)_j$ and $L(t)_i = L(t)_j$:
 \begin{itemize}
@@ -546,7 +546,7 @@ Let $I$ be any index set (finite or infinite) with $|I| \ge 4$. Player X opens a
 
 Since $p_1$ takes at most four values and $|I| \ge 4$, the non-empty level sets $I_a \colonequals \{i \in I : (p_1)_i = a\}$, $a \in Q$, partition $I$ into $m \le 4$ parts. To refine this into a partition of $I$ into four non-empty parts, we repeat the following $4 - m$ times: choose a part of size at least $2$, which exists because $|I| \ge 4$; remove one element $i$ from it; and add $\{i\}$ as a new singleton part. Labelling the four resulting parts by $K_4$ defines a surjection $\mu \colon I \to K_4$ and a word $\hat{p}_1 \in Q^{K_4} \setminus \{0000\}$ with $p_1 = \mu^*(\hat{p}_1)$. Because each symbol $a \in Q$ starts with at most one level set $I_a$ and every new part created during the refinement is a singleton, for each $a \in Q$, at most one $k \in K_4$ with $\hat{p}_{1,k} = a$ has $\vert{}\mu^{-1}(k)\vert{} > 1$.
 
-Permuting the four fibers and globally swapping $1 \leftrightarrow 2$ in all coordinates are automorphisms of the line hypergraph fixing $0^I$, since $1 \leftrightarrow 2$ commutes with $a \mapsto \bar{a}$. Up to these symmetries, the $34$ non-zero multisets of size $4$ from $Q$ fall into $21$ orbits, with $8$ fixed by $1 \leftrightarrow 2$ and $13$ non-trivial pairs, represented by the words $\hat{p}_1$ in Table~\ref{tab:opening}.
+Relabeling the four parts permutes the symbols of $\hat{p}_1$ without changing $p_1$, so $\hat{p}_1$ may be interpreted as a multiset of symbols. Moreover, exchanging the symbols $1$ and $2$ in every coordinate is an automorphism of the line hypergraph of $Q^I$ fixing $0^I$, since this exchange commutes with $a \mapsto \bar{a}$. Up to this automorphism, the $34$ non-zero multisets of size $4$ from $Q$ fall into $21$ orbits, with $8$ fixed by $1 \leftrightarrow 2$ and $13$ non-trivial pairs, represented in Table~\ref{tab:opening}.
 
 \begin{table}[ht]
 \centering
@@ -632,16 +632,15 @@ The Rust checker accepts the certificate, replaying $5\,078\,940$ forced wins in
 
 \subsection{Formal Verification in Lean~4}
 
-Theorem~\ref{thm:main} has been formalized in Lean~4, both for $4^d$ ($d \ge 4$) and for $\{0, 1, 2, 3\}^I$ ($|I| \ge 4$), with the $25$-move bound, covering all arguments of Sections~\ref{sec:lines}--\ref{sec:computation}. For Proposition~\ref{prop:comp}, a certificate checker written in Lean and proved sound within Lean runs on a re-encoded copy of the certificate. All code is available at \url{https://github.com/keverage-guan/tictactoe/tree/main/width4}. 
-
+Theorem~\ref{thm:main} has been formalized in Lean~4, both for $4^d$ ($d \ge 4$) and for $\{0, 1, 2, 3\}^I$ ($|I| \ge 4$), with the $25$-move bound. The formalization follows Sections~\ref{sec:lines}--\ref{sec:computation}. Corollary~\ref{cor:main} is not formalized, as it relies on Patashnik's theorem for $d = 3$. For Proposition~\ref{prop:comp}, a certificate checker written in Lean and proved sound within Lean runs on a re-encoded copy of the certificate. This check is executed by compiled code via \texttt{native\_decide}, so the formal proof trusts Lean's compiler in addition to its kernel and standard axioms. All code is available at \url{https://github.com/keverage-guan/tictactoe/tree/main/width4}.
 \section{Remarks and Open Questions}\label{sec:remarks}
 
 \begin{remark}[Dimension $3$]
-The fiber compression of Section~\ref{sec:compression} requires four fibers, because O's first reply $p_1$ may contain all four symbols of $Q$. Hence, it does not apply to $4^3$, where we rely on Patashnik's theorem~\cite{Pat80}.
+The fiber compression of Section~\ref{sec:compression} uses four fibers, because O's first reply $p_1$ may contain all four symbols of $Q$ when $|I| \ge 4$. It therefore requires a surjection $I \to K_4$, which does not exist when $|I| = 3$. Hence, it does not apply to $4^3$, where we rely on Patashnik's theorem~\cite{Pat80}.
 \end{remark}
 
 \begin{remark}[Higher widths $n \ge 5$]
-Lemma~\ref{lem:lines} and Theorem~\ref{thm:lifting} extend to every width $n \ge 4$ with essentially the same proof; for odd $n$, the lemma uses that distinct symbols $s \neq t$ cannot both equal $(n-1)/2$. Thus, a finite opening strategy on $n^{d_0}$ whose replies reduce to threat-based wins via the compression method of Section~\ref{sec:compression} would settle all $n^d$ with $d \ge d_0$ simultaneously, replacing the Hales--Jewett bound on $w(5)$.
+Lemma~\ref{lem:lines} and Theorem~\ref{thm:lifting} extend to every width $n \ge 4$ with essentially the same proof; for odd $n$, the lemma uses that distinct symbols $s \neq t$ cannot both equal $(n-1)/2$. For $n \ge 5$, the isolation hypothesis in Theorem~\ref{thm:lifting} can be weakened to $q \notin T_\mu$: a line not contained in $T_\mu$ gives O a winning cell only if O holds at least $n - 2 \ge 3$ of its cells outside $T_\mu$, whereas O holds at most two stones there, namely $q$ and $z$. Thus, for $d_0 \ge n$, a finite opening strategy on $n^{d_0}$ whose replies all reduce to threat-based wins would settle all $n^d$ with $d \ge d_0$ simultaneously, replacing the Hales--Jewett bound on $w(n)$.
 \end{remark}
 \begin{question}[Computer-free proof]
 Is there a computer-free proof that X wins $4^d$ for all sufficiently large $d$ (or all $d \ge 4$)? A preliminary search shows that in an otherwise empty $4^3$, X to move has a threat-based win from any two collinear X stones with at least one on a space diagonal. In high dimension, X has ample freedom to choose such a sub-board avoiding O's stones, which may bring a computer-free proof for large $d$ within reach.

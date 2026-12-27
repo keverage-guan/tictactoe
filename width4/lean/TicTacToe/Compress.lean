@@ -99,7 +99,7 @@ theorem exists_pattern (μ : I → Fin 4) (q : Cell I) : ∃ V, Pattern μ q V :
   obtain ⟨V, hV⟩ := build pairs
   exact ⟨V, fun k v => by rw [hV]; simp [mem_pairs]⟩
 
-/-- The surjection `μ_q : I → K(V)` of Lemma 4.1. -/
+/-- The surjection `μ_q : I → K(V)` of Lemma 4.2. -/
 theorem exists_nu {V : UInt16} (hV : Pattern μ q V) :
     ∃ ν : I → Fin (cols V).length, (∀ n, ∃ i, ν i = n) ∧ ∀ i, (cols V)[ν i] = (μ i, q i) := by
   have h : ∀ i, ∃ n : Fin (cols V).length, (cols V)[n] = (μ i, q i) := fun i => by
@@ -237,7 +237,7 @@ def TreeOK (n : Nat) (X O : List Word) (V : UInt16) : Prop :=
   (cols V).length ≤ 8 ∧ W n ((X.map (liftCode (cols V))).map (dec (cols V).length))
     ((rho (cols V) :: O.map (liftCode (cols V))).map (dec (cols V).length))
 
-/-- Lemma 4.1 with the Lifting Theorem, for `P[V] ∈ 𝒲`. -/
+/-- Lemma 4.2 with the Lifting Theorem, for `P[V] ∈ 𝒲`. -/
 theorem TreeOK.wins {n : Nat} {X O : List Word} {V : UInt16} (hT : TreeOK n X O V)
     (hV : Pattern μ q V) : XWins n (X.map (lift μ)) (q :: O.map (lift μ)) := by
   obtain ⟨h8, hW⟩ := hT
@@ -259,7 +259,7 @@ theorem InT_iff (hμ : ∀ k, ∃ i, μ i = k) (c : Cell I) :
 /-- The index set of `Q^{K₄}` itself. -/
 def V0 : UInt16 := 0x1111
 
-/-- Lemma 4.1 with the Lifting Theorem, for isolated `q`. -/
+/-- Lemma 4.2 with the Lifting Theorem, for isolated `q`. -/
 theorem pass_wins {n : Nat} {X O : List Word} (hμ : ∀ k, ∃ i, μ i = k)
     (hW : W n ((X.map (liftCode (cols V0))).map (dec (cols V0).length))
       ((O.map (liftCode (cols V0))).map (dec (cols V0).length)))
@@ -298,7 +298,7 @@ structure Item where
   big : Fin 4 → Bool
   n : Nat
 
-/-- The conclusion of Proposition 4.4. -/
+/-- The conclusion of Proposition 4.6. -/
 def ItemOK (it : Item) : Prop :=
   ∀ {I : Type u} (μ : I → Fin 4), (∀ k, ∃ i, μ i = k) →
     (∀ k, it.big k = false → ∀ i j, μ i = k → μ j = k → i = j) →
@@ -317,7 +317,7 @@ def bigOk (it : Item) (V : UInt16) : Bool :=
   (List.finRange 4).all fun k => it.big k || (List.finRange 4).all fun v =>
     (List.finRange 4).all fun v' => !bit V k v || !bit V k v' || v == v'
 
-/-- `V' ≤ V` (Definition 4.2), witnessed by the relabelling `(k, v) ↦ g k v` of the fibres:
+/-- `V' ≤ V` (Definition 4.3), witnessed by the relabelling `(k, v) ↦ g k v` of the fibres:
 `g k v` is a twin of `k`, and `V'` is the relabelled `V`. -/
 def relOk (it : Item) (V V' : UInt16) (g : Fin 4 → Fin 4 → Fin 4) : Bool :=
   rowsNonempty V' &&
@@ -431,7 +431,7 @@ theorem Pattern.eq_lift {I : Type u} {μ : I → Fin 4} {q : Cell I} {V : UInt16
   funext i
   exact ((isWord_iff.1 h _ _).1 ((hV _ _).2 ⟨i, rfl, rfl⟩)).symm
 
-/-- Lemma 4.3. -/
+/-- Lemma 4.5. -/
 theorem relabel_pattern {I : Type u} {it : Item} {μ : I → Fin 4} {q : Cell I} {V V' : UInt16}
     {g : Fin 4 → Fin 4 → Fin 4} (hV : Pattern μ q V) (h : relOk it V V' g = true) :
     ∃ μ' : I → Fin 4, (∀ k, ∃ i, μ' i = k) ∧ Pattern μ' q V' ∧
@@ -457,7 +457,7 @@ theorem relabel_pattern {I : Type u} {it : Item} {μ : I → Fin 4} {q : Cell I}
     simp only [Bool.not_true, Bool.false_or, List.all_eq_true, beq_iff_eq] at this
     exact this w hw
 
-/-- Proposition 4.4. -/
+/-- Proposition 4.6. -/
 theorem Item.check_sound {it : Item} {A : Stream} (h : it.check A = true) : ItemOK.{u} it := by
   unfold Item.check at h
   dsimp only at h

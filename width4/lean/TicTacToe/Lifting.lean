@@ -58,7 +58,7 @@ theorem coord_agree {f g : Fin 4 → Fin 4}
   · exact absurd (Fin.rev_inj.1 (h1.symm.trans h2)) hst
   · exact h1
 
-/-- Lemma 2.1(b): a line with two distinct cells in `T_μ` is the image of a line of `Q^K`. -/
+/-- Lemma 2.3(b): a line with two distinct cells in `T_μ` is the image of a line of `Q^K`. -/
 theorem line_in_T {μ : I → K} (hμ : ∀ k, ∃ i, μ i = k) {L : Fin 4 → Cell I} (h : IsLine L)
     {s t : Fin 4} (hst : s ≠ t) (hs : InT μ (L s)) (ht : InT μ (L t)) :
     ∃ L' : Fin 4 → Cell K, IsLine L' ∧ ∀ r, L r = lift μ (L' r) := by
@@ -304,7 +304,7 @@ theorem Forced.lift {μ : I → K} (hμ : ∀ k, ∃ i, μ i = k) {E : List (Cel
     · obtain ⟨m, rfl⟩ := hF.pos
       exact .of_winCell_other _ ho' hyo
 
-/-- Theorem 3.4 (Lifting Theorem). `E` is empty or consists of one isolated stone of O. -/
+/-- Theorem 3.5 (Lifting Theorem). `E` is empty or consists of one isolated stone of O. -/
 theorem W.lift {μ : I → K} (hμ : ∀ k, ∃ i, μ i = k) {E : List (Cell I)}
     (hE : E = [] ∨ ∃ q, E = [q] ∧ Isolated μ q) {n : Nat} {X O : List (Cell K)} (hW : W n X O) :
     ∀ {X' O' : List (Cell I)}, Img μ E X O X' O' → XWins n X' O' := by

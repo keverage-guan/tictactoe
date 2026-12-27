@@ -190,7 +190,7 @@ theorem valid_replies : ∀ {s : List UInt16}, Valid m s → Valid m (replies s)
     rw [this]
     exact Valid.cons ih (h o (by simp))
 
-/-- Lemma 5.2: a reply `z` that is not critical does not disturb the reserve forced win. -/
+/-- Lemma 5.3: a reply `z` that is not critical does not disturb the reserve forced win. -/
 theorem off_of_not_crit (hm : m ≤ 8) {O s : List UInt16} (hO : Valid m O) (hs : Valid m s)
     {z : UInt16} (hz : valid m z = true) (hzO : z ∉ O) (hzc : z ∉ crit O s) :
     (∀ c ∈ s, some (dec m c) ≠ some (dec m z)) ∧

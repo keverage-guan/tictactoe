@@ -94,7 +94,7 @@ def replies : List UInt16 → List UInt16
     | s => o :: replies s
   | _ => []
 
-/-- The critical cells of Lemma 5.2. -/
+/-- The critical cells of Lemma 5.3. -/
 def crit (O s : List UInt16) : List UInt16 :=
   let os := replies s ++ O
   s ++ os.flatMap fun a => os.flatMap fun b =>
