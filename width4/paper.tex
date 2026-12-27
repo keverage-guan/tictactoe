@@ -431,6 +431,7 @@ We call $V$ \emph{isolated} if $\rho_V$ is isolated from $T_{\pi_V}$ in $Q^{K(V)
 \caption{The boards $Q^K$, $Q^{K(V)}$, and $Q^I$ for $K = \{1\}$, $I = \{1, 2, 3\}$, and $q = 001$, with $K(V) = \{(1, 0), (1, 1)\}$, $\pi_V^*(y_1) = y_1 y_1$, and $\mu_q^*(y_1 y_2) = y_1 y_1 y_2$. Blue: the cells of $Q^K$ and their images, forming $T_{\pi_V}$ in $Q^{K(V)}$ and $T_\mu$ in $Q^I$. Orange: $\rho_V = 01$ and its image $q$. The labeled cells of $Q^I$ form $T_{\mu_q}$, which contains both $T_\mu$ and $q$.}
 \label{fig:boards}
 \end{figure}
+
 To apply Theorem~\ref{thm:lifting} after O replies with $q$, we must express the new position on $Q^I$ as a pullback of $P[V]$ and deduce when $q$ is isolated from $T_\mu$. The next lemma establishes both.
 \begin{lemma}\label{lem:compress}
 Let $P = (X, O)$ be a position on $Q^{K_4}$ with O to move and no winning cell for O, let $\mu \colon I \to K_4$ be a surjection, and let $q \in Q^I \setminus (\mu^* X \cup \mu^* O)$. Define $V = (V_1, \dots, V_4)$ by $V_k \colonequals \{q_i : \mu(i) = k\}$. Then $\mu_q \colon I \to K(V)$ given by $\mu_q(i) \colonequals (\mu(i), q_i)$ is surjective and
@@ -451,6 +452,7 @@ By definition of $V_k$, every $(k, v) \in K(V)$ equals $(\mu(i), q_i)$ for some 
 
 If $V$ is isolated, then $\rho_V \notin T_{\pi_V}$. Since $\mu_q^*$ is injective and $\mu_q^*(T_{\pi_V}) = T_\mu$, we get $q = \mu_q^*(\rho_V) \notin T_\mu$. If a line $L$ of $Q^I$ contained $q$ and some $z \in T_\mu$, then $L$ would contain two distinct cells of $T_{\mu_q} \supseteq T_\mu \cup \{q\}$. By Lemma~\ref{lem:lines}(b), $L = \mu_q^*(L')$ for a line $L'$ of $Q^{K(V)}$ containing $\rho_V$ and meeting $T_{\pi_V}$, contradicting the isolation of $V$.
 \end{proof}
+
 Fiber refinement can produce unnecessarily large boards $Q^{K(V)}$, as the same value of $q$ may appear on multiple fibers. Whenever two coordinates of $K_4$ agree on every cell in $X \cup O$, we can reassign indices of $I$ between their fibers without changing $(\mu^* X, \mu^* O)$ so that each value of $q$ appears on fewer fibers, reducing $|K(V)|$. The next definition formalizes which coordinates may exchange indices and which quadruples may replace $V$.
 \begin{definition}[Twins and pattern ordering]\label{def:twins}
 Given a position $P = (X, O)$ on $Q^{K_4}$, coordinates $k, l \in K_4$ are \emph{twins} with respect to $P$ if $x_k = x_l$ for every $x \in X \cup O$. For each twin equivalence class $C \subseteq K_4$, each $v \in Q$, and each quadruple $V = (V_1, \dots, V_4)$ of non-empty subsets of $Q$, set
